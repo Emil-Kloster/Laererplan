@@ -8,6 +8,13 @@ const printBtn = document.getElementById('print-plan');
 const plannerShell = document.getElementById('planner-shell');
 const authPanel = document.getElementById('auth-panel');
 const plannerLogoutBtn = document.getElementById('planner-logout');
+const jumpSavedWeekBtn = document.getElementById('jump-saved-week');
+const savedBrowserPanel = document.getElementById('saved-browser-panel');
+const savedWeekPicker = document.getElementById('saved-week-picker');
+const savedWeekList = document.getElementById('saved-week-list');
+const refreshSavedWeekBtn = document.getElementById('refresh-saved-week');
+const loadSavedWeekPlanBtn = document.getElementById('load-saved-week-plan');
+const savedWeekStatus = document.getElementById('saved-week-status');
 const toastContainer = document.getElementById('toast-container');
 const lessonSlotsContainer = document.getElementById('lesson-slots');
 const mergeBreakPanel = document.getElementById('merge-break-panel');
@@ -338,6 +345,7 @@ function clearAuthInputs() {
 
 function applyCurrentUserData() {
   refreshTemplateList();
+  refreshSavedWeekBrowser();
   const userSettings = getSavedUiSettings() || {
     brightness: 100,
     contrast: 100,
@@ -367,6 +375,7 @@ function logoutUser() {
   }
   updateAuthUi();
   refreshTemplateList();
+  refreshSavedWeekBrowser();
   clearAuthInputs();
 }
 
@@ -766,10 +775,10 @@ function renderWeekCalendar(lessons, fallbackGrade = '') {
             : 60;
           const delay = Math.min(index * 55, 280);
           const pauseNote = lesson.lessonIndices.length > 1 && lesson.totalPlannedPause > 0
-            ? `<span class="calendar-event__pause">Pause: ${lesson.totalPlannedPause} min</span>`
+            ? `<span class="calendar-event__pause">Pause i midten: ${lesson.midBlockBreakLabel || `${lesson.totalPlannedPause} min`}</span>`
             : '';
           const classLabel = getLessonClassLabel(lesson, fallbackGrade);
-          const eventKey = `${lesson.day}-${lesson.lessonIndices.join('-')}-${index}`;
+          const eventKey = lessonEventKey(lesson);
           const eventStateClass = lesson.isMergedAddition ? ' calendar-event--added' : '';
 
           return `
@@ -849,6 +858,40 @@ function getMergedPauseSummary(lessonCountInBlock, lessonMinutes, allowMergedBre
   };
 }
 
+function getMidBlockPauseWindow(startTime, endTime, totalPauseMinutes) {
+  const startMinutes = timeToMinutes(startTime);
+  const endMinutes = timeToMinutes(endTime);
+  const pauseLength = Math.max(0, Number(totalPauseMinutes) || 0);
+  if (startMinutes === null || endMinutes === null || endMinutes <= startMinutes || pauseLength <= 0) {
+    return null;
+  }
+
+  const blockDuration = endMinutes - startMinutes;
+  const safePause = Math.min(pauseLength, Math.max(1, blockDuration - 2));
+  const blockMidpoint = startMinutes + Math.floor(blockDuration / 2);
+  let pauseStart = blockMidpoint - Math.floor(safePause / 2);
+  let pauseEnd = pauseStart + safePause;
+
+  if (pauseStart <= startMinutes) {
+    pauseStart = startMinutes + 1;
+    pauseEnd = pauseStart + safePause;
+  }
+  if (pauseEnd >= endMinutes) {
+    pauseEnd = endMinutes - 1;
+    pauseStart = pauseEnd - safePause;
+  }
+  if (pauseStart <= startMinutes || pauseEnd >= endMinutes || pauseEnd <= pauseStart) {
+    return null;
+  }
+
+  return {
+    start: minutesToTime(pauseStart),
+    end: minutesToTime(pauseEnd),
+    label: `${minutesToTime(pauseStart)}-${minutesToTime(pauseEnd)}`,
+    minutes: safePause
+  };
+}
+
 function makeDefaultEvaluationRubric(goals) {
   const defaultGoal = 'Dagens mål';
   const g1 = goals[0] || defaultGoal;
@@ -912,6 +955,74 @@ function getSavedPlansForWeek(weekKey) {
   return getSavedPlans().filter((entry) => getSavedPlanWeekKey(entry) === weekKey);
 }
 
+function setSavedWeekStatus(message) {
+  if (!savedWeekStatus) {
+    return;
+  }
+  savedWeekStatus.textContent = message || '';
+}
+
+function getSavedWeekPickerValue() {
+  return normalizeWeekStartValue(savedWeekPicker?.value);
+}
+
+function refreshSavedWeekBrowser() {
+  if (!(savedWeekList instanceof HTMLSelectElement)) {
+    return;
+  }
+
+  const weekFromForm = normalizeWeekStartValue(form.elements.namedItem('weekStart')?.value);
+  if (savedWeekPicker instanceof HTMLInputElement) {
+    const current = normalizeWeekStartValue(savedWeekPicker.value);
+    if (!current && weekFromForm) {
+      savedWeekPicker.value = weekFromForm;
+    }
+  }
+
+  const weekKey = getSavedWeekPickerValue() || weekFromForm;
+  const entries = weekKey ? getSavedPlansForWeek(weekKey) : [];
+  const selectedBefore = savedWeekList.value;
+
+  savedWeekList.innerHTML = '';
+  const defaultOption = document.createElement('option');
+  defaultOption.value = '';
+  defaultOption.textContent = entries.length
+    ? 'Vælg gemt lektionssæt'
+    : 'Ingen gemte lektionssæt';
+  savedWeekList.appendChild(defaultOption);
+
+  entries.forEach((entry) => {
+    const option = document.createElement('option');
+    option.value = entry.name || '';
+    option.textContent = entry.name || 'Uden navn';
+    savedWeekList.appendChild(option);
+  });
+
+  if (selectedBefore && entries.some((entry) => entry.name === selectedBefore)) {
+    savedWeekList.value = selectedBefore;
+  } else {
+    savedWeekList.value = '';
+  }
+
+  if (loadSavedWeekPlanBtn instanceof HTMLButtonElement) {
+    loadSavedWeekPlanBtn.disabled = entries.length === 0;
+  }
+
+  if (!currentUser) {
+    setSavedWeekStatus('Log ind for at se gemte ugeplaner.');
+    return;
+  }
+  if (!weekKey) {
+    setSavedWeekStatus('Vælg en uge for at se gemte lektionssæt.');
+    return;
+  }
+  if (!entries.length) {
+    setSavedWeekStatus('Ingen gemte lektionssæt for den uge endnu.');
+    return;
+  }
+  setSavedWeekStatus(`${entries.length} gemte lektionssæt fundet for den valgte uge.`);
+}
+
 function countLessonUnits(lessons) {
   return (Array.isArray(lessons) ? lessons : []).reduce((sum, lesson) => {
     if (Array.isArray(lesson.lessonIndices) && lesson.lessonIndices.length) {
@@ -931,6 +1042,11 @@ function lessonStorageKey(lesson) {
   const start = lesson.start || '';
   const end = lesson.end || '';
   return `${lessonDate}|${lessonDay}|${start}|${end}`;
+}
+
+function lessonEventKey(lesson) {
+  const indices = Array.isArray(lesson?.lessonIndices) ? lesson.lessonIndices.join('-') : '';
+  return `${lessonStorageKey(lesson)}|${indices}`;
 }
 
 function compareLessonsBySchedule(a, b) {
@@ -1132,12 +1248,17 @@ function buildPlan(data) {
     lesson.totalScheduledMinutes = pauseSummary.totalScheduledMinutes;
     lesson.effectiveTeachingMinutes = pauseSummary.effectiveTeachingMinutes;
     lesson.averageEffectiveLessonMinutes = pauseSummary.averagePerLesson;
+    lesson.midBlockBreakLabel = '';
 
     if (lesson.lessonIndices.length > 1 && allowMergedBreaks) {
+      const pauseWindow = getMidBlockPauseWindow(lesson.start, lesson.end, lesson.totalPlannedPause);
+      lesson.midBlockBreakLabel = pauseWindow ? pauseWindow.label : '';
       lesson.structure.splice(
         Math.max(1, lesson.structure.length - 1),
         0,
-        `Planlagt pause: ${lesson.mergedBreakMinutes} min mellem dellektioner (god idé ved tunge lektioner, fx test).`,
+        pauseWindow
+          ? `Planlagt pause i midten af blokken: ${pauseWindow.label} (${pauseWindow.minutes} min, god idé ved tunge lektioner, fx test).`
+          : `Planlagt pause i midten af blokken: ${lesson.totalPlannedPause} min (god idé ved tunge lektioner, fx test).`,
         `Pause tages fra lektionstiden i begge dellektioner. Effektiv undervisningstid i blokken: ca. ${lesson.effectiveTeachingMinutes} min (fra ${lesson.totalScheduledMinutes} min).`
       );
     }
@@ -1193,7 +1314,7 @@ function planToMarkdown(plan) {
     }
     if (lesson.lessonIndices.length > 1) {
       if (plan.meta.allowMergedBreaks === 'on') {
-        lines.push(`- Planlagt pause i blokken: ${lesson.mergedBreakMinutes} min mellem dellektioner (i alt ${lesson.totalPlannedPause} min).`);
+        lines.push(`- Planlagt pause i midten af blokken: ${lesson.midBlockBreakLabel || `${lesson.totalPlannedPause} min`} (i alt ${lesson.totalPlannedPause} min).`);
         lines.push(`- Effektiv undervisningstid efter pauser: ca. ${lesson.effectiveTeachingMinutes} min (fra ${lesson.totalScheduledMinutes} min).`);
       }
     }
@@ -1216,16 +1337,10 @@ function planToMarkdown(plan) {
 }
 
 function renderPlan(plan) {
-  const goalsHtml = (plan.goals.length ? plan.goals : ['Eleverne arbejder med ugens emne på varierede måder.'])
-    .map((goal) => `<li>${goal}</li>`)
-    .join('');
   const calendarHtml = renderWeekCalendar(plan.lessons, plan.meta.grade);
-
-  const rubricHtml = plan.rubric.map((row) => `<li>${row}</li>`).join('');
   const lessonsByKey = new Map();
-  plan.lessons.forEach((lesson, index) => {
-    const eventKey = `${lesson.day}-${lesson.lessonIndices.join('-')}-${index}`;
-    lessonsByKey.set(eventKey, lesson);
+  plan.lessons.forEach((lesson) => {
+    lessonsByKey.set(lessonEventKey(lesson), lesson);
   });
 
   output.innerHTML = `
@@ -1234,48 +1349,57 @@ function renderPlan(plan) {
     <p><strong>Pause i sammenslåede lektioner:</strong> ${plan.meta.allowMergedBreaks === 'on' ? `Ja, ${clamp(Number(plan.meta.mergeBreakMinutes) || 5, 1, 30)} min mellem dellektioner` : 'Nej'}</p>
     <p><strong>Fokus:</strong> ${plan.meta.focus || 'Ikke angivet'}</p>
 
-    <h3>Ugekalender</h3>
-    ${calendarHtml}
-    <div class="lesson-modal-backdrop" id="lesson-modal" hidden>
-      <article class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title">
-        <button type="button" class="lesson-modal__close" id="lesson-modal-close" aria-label="Luk lektionsdetaljer">Luk</button>
-        <div class="lesson-modal__content" id="lesson-modal-content">
-          <h3 id="lesson-modal-title">Lektionsdetaljer</h3>
-        </div>
-      </article>
-    </div>
+    <section id="week-plan-view">
+      <h3>Ugekalender</h3>
+      ${calendarHtml}
+    </section>
+
+    <section class="lesson-detail-view" id="lesson-detail-view" hidden>
+      <div class="lesson-detail-header">
+        <button type="button" class="lesson-detail__close" id="lesson-detail-close" aria-label="Luk lektionsdetaljer">Luk</button>
+        <h3 id="lesson-detail-title">Lektionsdetaljer</h3>
+      </div>
+      <div class="lesson-detail__content" id="lesson-detail-content">
+        <p>Tryk på en lektion i ugekalenderen for at åbne indholdet.</p>
+      </div>
+    </section>
 
     ${renderSavedLessonsPanel(currentSavedPlanName, currentSavedLessonClass || plan.meta.grade || '')}
 
-    <h3>Læringsmål</h3>
-    <ul>${goalsHtml}</ul>
-
-    <h3>Evalueringsrubrik</h3>
-    <ul>${rubricHtml}</ul>
-
-    <h3>Forældrebrev</h3>
-    <pre>${plan.parentLetter}</pre>
+    <section class="parent-letter-panel">
+      <div class="parent-letter-header">
+        <h3>Forældrebrev</h3>
+        <button type="button" id="parent-letter-send" class="primary parent-letter-send">Send ud til forældre</button>
+      </div>
+      <p class="hint parent-letter-hint">Du kan redigere teksten her. Knap til udsendelse er klar til senere opdatering.</p>
+      <label class="parent-letter-editor-label" for="parent-letter-editor">Redigér forældrebrev</label>
+      <textarea id="parent-letter-editor" class="parent-letter-editor" rows="10">${escapeHtml(plan.parentLetter || '')}</textarea>
+    </section>
   `;
 
-  const modalBackdrop = output.querySelector('#lesson-modal');
-  const modalCloseBtn = output.querySelector('#lesson-modal-close');
-  const modalContent = output.querySelector('#lesson-modal-content');
-  if (!(modalBackdrop instanceof HTMLElement) || !(modalContent instanceof HTMLElement)) {
+  const weekPlanView = output.querySelector('#week-plan-view');
+  const lessonDetailView = output.querySelector('#lesson-detail-view');
+  const lessonDetailCloseBtn = output.querySelector('#lesson-detail-close');
+  const lessonDetailContent = output.querySelector('#lesson-detail-content');
+  if (!(weekPlanView instanceof HTMLElement) || !(lessonDetailView instanceof HTMLElement) || !(lessonDetailContent instanceof HTMLElement)) {
     return;
   }
 
-  const closeLessonModal = () => {
-    modalBackdrop.hidden = true;
+  const closeLessonDetail = () => {
+    lessonDetailView.hidden = true;
+    weekPlanView.hidden = false;
   };
-  const openLessonModal = (lesson) => {
+  const openLessonDetail = (lesson) => {
     const lessonTitle = getLessonTitle(lesson.lessonIndices);
+    const goalsForModal = (plan.goals.length ? plan.goals : ['Eleverne arbejder med ugens emne på varierede måder.']);
+    const rubricForModal = (plan.rubric.length ? plan.rubric : ['Eleven deltager aktivt og viser forståelse for ugens mål.']);
     const objectiveHtml = lesson.objectives.length === 1
       ? `<p><strong>Mål:</strong> ${lesson.objectives[0]}</p>`
       : `<p><strong>Mål:</strong></p><ul>${lesson.objectives.map((objective) => `<li>${objective}</li>`).join('')}</ul>`;
     const mergedBreakHtml = lesson.lessonIndices.length > 1
       ? `<div class="lesson-break-note">
           <p><strong>Pause i blokken:</strong> ${plan.meta.allowMergedBreaks === 'on'
-            ? `${lesson.mergedBreakMinutes} min mellem dellektioner (i alt ${lesson.totalPlannedPause} min).`
+            ? `${lesson.midBlockBreakLabel ? `${lesson.midBlockBreakLabel} i midten` : 'i midten af blokken'} (i alt ${lesson.totalPlannedPause} min).`
             : 'Ikke aktiveret'}</p>
           ${plan.meta.allowMergedBreaks === 'on'
             ? `<p><strong>Effektiv undervisningstid:</strong> ca. ${lesson.effectiveTeachingMinutes} min i blokken (gennemsnitligt ${lesson.averageEffectiveLessonMinutes} min pr. dellektion).</p>`
@@ -1284,8 +1408,8 @@ function renderPlan(plan) {
       : '';
 
     const classLabel = getLessonClassLabel(lesson, plan.meta.grade);
-    modalContent.innerHTML = `
-      <h3 id="lesson-modal-title">${escapeHtml(lessonTitle)} · ${escapeHtml(lesson.day)} ${escapeHtml(lesson.date)}${lesson.timeLabel ? ` · ${escapeHtml(lesson.timeLabel)}` : ''}</h3>
+    lessonDetailContent.innerHTML = `
+      <h3 id="lesson-detail-title">${escapeHtml(lessonTitle)} · ${escapeHtml(lesson.day)} ${escapeHtml(lesson.date)}${lesson.timeLabel ? ` · ${escapeHtml(lesson.timeLabel)}` : ''}</h3>
       <p><strong>Klasse:</strong> ${escapeHtml(classLabel)}</p>
       ${objectiveHtml}
       ${mergedBreakHtml}
@@ -1293,6 +1417,18 @@ function renderPlan(plan) {
       <ul>
         ${lesson.structure.map((part) => `<li>${part}</li>`).join('')}
       </ul>
+      <section class="lesson-detail-section">
+        <h4>Læringsmål</h4>
+        <ul>
+          ${goalsForModal.map((goal) => `<li>${goal}</li>`).join('')}
+        </ul>
+      </section>
+      <section class="lesson-detail-section">
+        <h4>Evalueringsrubrik</h4>
+        <ul>
+          ${rubricForModal.map((row) => `<li>${row}</li>`).join('')}
+        </ul>
+      </section>
       <div class="levels">
         <p><strong>Hurtigt færdig? Prøv:</strong></p>
         <ul>
@@ -1300,17 +1436,13 @@ function renderPlan(plan) {
         </ul>
       </div>
     `;
-    modalBackdrop.hidden = false;
+    weekPlanView.hidden = true;
+    lessonDetailView.hidden = false;
   };
 
-  if (modalCloseBtn instanceof HTMLButtonElement) {
-    modalCloseBtn.addEventListener('click', closeLessonModal);
+  if (lessonDetailCloseBtn instanceof HTMLButtonElement) {
+    lessonDetailCloseBtn.addEventListener('click', closeLessonDetail);
   }
-  modalBackdrop.addEventListener('click', (event) => {
-    if (event.target === modalBackdrop) {
-      closeLessonModal();
-    }
-  });
 
   const calendarEvents = output.querySelectorAll('.calendar-event[data-lesson-key]');
   calendarEvents.forEach((eventNode) => {
@@ -1322,14 +1454,32 @@ function renderPlan(plan) {
     if (!lesson) {
       return;
     }
-    eventNode.addEventListener('click', () => openLessonModal(lesson));
+    eventNode.addEventListener('click', () => openLessonDetail(lesson));
     eventNode.addEventListener('keydown', (keyboardEvent) => {
       if (keyboardEvent.key === 'Enter' || keyboardEvent.key === ' ') {
         keyboardEvent.preventDefault();
-        openLessonModal(lesson);
+        openLessonDetail(lesson);
       }
     });
   });
+
+  const parentLetterEditor = output.querySelector('#parent-letter-editor');
+  if (parentLetterEditor instanceof HTMLTextAreaElement) {
+    parentLetterEditor.addEventListener('input', () => {
+      plan.parentLetter = parentLetterEditor.value;
+      if (currentPlanObject) {
+        currentPlanObject.parentLetter = parentLetterEditor.value;
+      }
+      currentPlanMarkdown = planToMarkdown(currentPlanObject || plan);
+    });
+  }
+
+  const parentLetterSendBtn = output.querySelector('#parent-letter-send');
+  if (parentLetterSendBtn instanceof HTMLButtonElement) {
+    parentLetterSendBtn.addEventListener('click', () => {
+      showToast('Send ud til forældre kommer i en senere opdatering.', 'info');
+    });
+  }
 }
 
 function getFormData() {
@@ -1443,6 +1593,7 @@ output.addEventListener('click', (event) => {
     currentSavedLessonClass = lessonClass;
     currentPlanMarkdown = planToMarkdown(currentPlanObject);
     renderPlan(currentPlanObject);
+    refreshSavedWeekBrowser();
     showToast(
       appended
         ? `Nye lektioner er lagt oveni "${name}" for den valgte uge.`
@@ -1478,6 +1629,7 @@ output.addEventListener('click', (event) => {
       weekField.value = loadedWeek;
     }
     renderPlan(currentPlanObject);
+    refreshSavedWeekBrowser();
     showToast(`Lektionssæt indlæst: ${selectedPlan.name}`, 'info');
     return;
   }
@@ -1504,8 +1656,90 @@ output.addEventListener('click', (event) => {
     currentSavedPlanName = '';
   }
   renderPlan(currentPlanObject);
+  refreshSavedWeekBrowser();
   showToast(`Slettet: ${nameToDelete}`, 'info');
 });
+
+if (refreshSavedWeekBtn) {
+  refreshSavedWeekBtn.addEventListener('click', () => {
+    if (!requireAuth()) {
+      return;
+    }
+    refreshSavedWeekBrowser();
+    showToast('Liste over gemte ugeplaner er opdateret.', 'info');
+  });
+}
+
+if (savedWeekPicker) {
+  savedWeekPicker.addEventListener('change', () => {
+    if (!requireAuth()) {
+      return;
+    }
+    refreshSavedWeekBrowser();
+  });
+}
+
+if (loadSavedWeekPlanBtn) {
+  loadSavedWeekPlanBtn.addEventListener('click', () => {
+    if (!requireAuth()) {
+      return;
+    }
+    if (!(savedWeekList instanceof HTMLSelectElement)) {
+      return;
+    }
+    const selectedName = savedWeekList.value;
+    if (!selectedName) {
+      showToast('Vælg et gemt lektionssæt først.', 'error');
+      return;
+    }
+    const weekKey = getSavedWeekPickerValue()
+      || normalizeWeekStartValue(form.elements.namedItem('weekStart')?.value);
+    const selectedPlan = getSavedPlans().find(
+      (entry) => entry.name === selectedName && getSavedPlanWeekKey(entry) === weekKey
+    );
+    if (!selectedPlan || !selectedPlan.plan) {
+      showToast('Kunne ikke finde den valgte ugeplan.', 'error');
+      return;
+    }
+
+    currentPlanObject = selectedPlan.plan;
+    currentSavedPlanName = selectedPlan.name;
+    currentSavedLessonClass = String(selectedPlan?.plan?.meta?.grade || '').trim();
+    currentPlanMarkdown = planToMarkdown(currentPlanObject);
+
+    const weekField = form.elements.namedItem('weekStart');
+    const loadedWeek = normalizeWeekStartValue(currentPlanObject?.meta?.weekStart);
+    if (weekField && loadedWeek) {
+      weekField.value = loadedWeek;
+    }
+    if (savedWeekPicker instanceof HTMLInputElement && loadedWeek) {
+      savedWeekPicker.value = loadedWeek;
+    }
+
+    renderPlan(currentPlanObject);
+    refreshSavedWeekBrowser();
+    showToast(`Ugeplan indlæst: ${selectedPlan.name}`, 'success');
+  });
+}
+
+if (jumpSavedWeekBtn) {
+  jumpSavedWeekBtn.addEventListener('click', () => {
+    if (!requireAuth()) {
+      return;
+    }
+    const formWeek = normalizeWeekStartValue(form.elements.namedItem('weekStart')?.value);
+    if (savedWeekPicker instanceof HTMLInputElement && formWeek) {
+      savedWeekPicker.value = formWeek;
+      refreshSavedWeekBrowser();
+    }
+    if (savedBrowserPanel) {
+      savedBrowserPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (savedWeekList instanceof HTMLSelectElement) {
+      savedWeekList.focus();
+    }
+  });
+}
 
 saveTemplateBtn.addEventListener('click', () => {
   if (!requireAuth()) {

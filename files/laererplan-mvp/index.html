@@ -153,12 +153,35 @@
 
         <div class="actions">
           <button type="submit" class="primary">Generer ugeplan</button>
+          <button type="button" id="jump-saved-week">Gemte ugeplaner</button>
           <button type="button" id="save-template">Gem skabelon</button>
           <button type="button" id="load-template">Indlæs skabelon</button>
           <button type="button" id="download-markdown">Download .md</button>
           <button type="button" id="print-plan">Print/PDF</button>
         </div>
         </form>
+      </section>
+
+      <section class="panel saved-browser-panel" id="saved-browser-panel">
+        <h2>Gemte ugeplaner</h2>
+        <p class="hint">Indlæs en gemt ugeplan uden at generere en ny først.</p>
+        <div class="saved-browser-grid">
+          <label>
+            Ugestart
+            <input id="saved-week-picker" type="date">
+          </label>
+          <label>
+            Gemte lektionssæt for uge
+            <select id="saved-week-list">
+              <option value="">Ingen gemte lektionssæt</option>
+            </select>
+          </label>
+        </div>
+        <div class="saved-browser-actions">
+          <button type="button" id="refresh-saved-week">Opdater liste</button>
+          <button type="button" id="load-saved-week-plan" class="primary">Indlæs gemt ugeplan</button>
+        </div>
+        <p id="saved-week-status" class="hint"></p>
       </section>
 
       <section class="panel output" id="output" aria-live="polite">
