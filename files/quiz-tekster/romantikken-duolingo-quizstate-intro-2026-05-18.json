@@ -1,0 +1,64 @@
+{
+  "source_file": "files/quiz-tekster/romantikken-duolingo-quiztekst-intro-2026-05-18.txt",
+  "mode": "normal",
+  "progress": {
+    "level": 2,
+    "question_index": 3,
+    "score": 7,
+    "extra_attempt_used": false
+  },
+  "level1": [
+    {
+      "id": "1.1",
+      "q": "Romantikken opstår som en reaktion på ________.",
+      "answer": "Oplysningstiden"
+    },
+    {
+      "id": "1.2",
+      "q": "I Oplysningstiden ville man forklare verden gennem ________ og virkning.",
+      "answer": "årsag"
+    },
+    {
+      "id": "1.3",
+      "q": "Romantikerne mente, at man også skal bruge ________ og fantasi for at forstå verden.",
+      "answer": "følelser"
+    },
+    {
+      "id": "1.4",
+      "q": "Danmark blev især inspireret af ________ romantik.",
+      "answer": "tysk"
+    },
+    {
+      "id": "1.5",
+      "q": "Heinrich Steffens holdt forelæsninger på Københavns Universitet i år ________.",
+      "answer": "1802"
+    },
+    {
+      "id": "1.6",
+      "q": "Adam Oehlenschläger udgav digtsamlingen Digte i ________.",
+      "answer": "1803"
+    },
+    {
+      "id": "1.7",
+      "q": "I Danmark regnes Romantikken typisk for perioden ca. ________-1870.",
+      "answer": "1800"
+    }
+  ],
+  "level2": [
+    {
+      "id": "2.1",
+      "q": "Rigtigt eller forkert: Romantikken lagde vægt på både følelser, fantasi og natur.",
+      "answer": "rigtigt"
+    },
+    {
+      "id": "2.2",
+      "q": "Rigtigt eller forkert: Danmark blev mest inspireret af fransk romantik.",
+      "answer": "forkert"
+    },
+    {
+      "id": "2.3",
+      "q": "Rigtigt eller forkert: Georg Brandes' forelæsning i 1871 markerede overgangen til en ny periode.",
+      "answer": "rigtigt"
+    }
+  ]
+}

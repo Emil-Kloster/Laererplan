@@ -1,0 +1,59 @@
+{
+  "topic": "Romantikken",
+  "source": "/workspace/files/intro-til-romantikken.pdf",
+  "text_file": "/workspace/files/quiz-tekster/romantikken-duolingo-quiztekst-2026-05-18.txt",
+  "level1": [
+    {
+      "nr": "1.1",
+      "q": "Romantikken opstod som en reaktion på ________.",
+      "answer": "Oplysningstiden"
+    },
+    {
+      "nr": "1.2",
+      "q": "I Oplysningstiden stod ________, videnskab og logik i centrum.",
+      "answer": "fornuft"
+    },
+    {
+      "nr": "1.3",
+      "q": "Romantikerne fremhævede følelser, fantasi og ________.",
+      "answer": "natur"
+    },
+    {
+      "nr": "1.4",
+      "q": "I Danmark blev man især inspireret af den ________ romantik.",
+      "answer": "tyske"
+    },
+    {
+      "nr": "1.5",
+      "q": "Naturfilosoffen ________ Steffens kaldes ofte Romantikkens fødselshjælper i Danmark.",
+      "answer": "Heinrich"
+    },
+    {
+      "nr": "1.6",
+      "q": "I ________ holdt Steffens forelæsninger på Københavns Universitet.",
+      "answer": "1802"
+    },
+    {
+      "nr": "1.7",
+      "q": "I 1803 udgav Adam Oehlenschläger digtsamlingen ________.",
+      "answer": "Digte"
+    }
+  ],
+  "level2": [
+    {
+      "nr": "2.1",
+      "q": "Rigtigt eller forkert: Romantikken i Danmark regnes cirka fra 1800 til 1870.",
+      "answer": "rigtigt"
+    },
+    {
+      "nr": "2.2",
+      "q": "Rigtigt eller forkert: Georg Brandes markerede begyndelsen på Det Moderne Gennembrud i 1871.",
+      "answer": "rigtigt"
+    },
+    {
+      "nr": "2.3",
+      "q": "Rigtigt eller forkert: Romantikken blev primært inspireret af fransk romantik i Danmark.",
+      "answer": "forkert"
+    }
+  ]
+}

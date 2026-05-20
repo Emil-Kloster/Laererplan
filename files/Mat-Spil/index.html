@@ -1,0 +1,3998 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematikspil</title>
+  <style>
+:root {
+  --bg: #edf5f0;
+  --bg-top: #d8e9dd;
+  --bg-corner: #dce9e5;
+  --bg-bottom: #e7f1ed;
+  --panel: #ffffff;
+  --ink: #1f3329;
+  --muted: #52685d;
+  --accent: #2f9f5a;
+  --accent-2: #2d8f84;
+  --ok: #217f4b;
+  --bad: #bf3f4f;
+  --shadow: 0 14px 30px rgba(24, 60, 43, 0.14);
+  --ring: 0 0 0 4px rgba(47, 159, 90, 0.24);
+  --wave-1: rgba(47, 159, 90, 0.14);
+  --wave-2: rgba(45, 143, 132, 0.12);
+  --wave-3: rgba(211, 179, 113, 0.11);
+  --shape-a-1: #b8ddca;
+  --shape-a-2: #87c4a7;
+  --shape-b-1: #c5ddd8;
+  --shape-b-2: #a5c8bf;
+  --ink-deco: #121f17;
+  --ink-outline: rgba(10, 19, 14, 0.9);
+  --ink-opacity: 0.68;
+  --doodle-stroke: #111111;
+  --doodle-fill-a: #7ecb8f;
+  --doodle-fill-b: #c5db7e;
+  --doodle-fill-c: #5fb391;
+  --doodle-fill-d: #adc68a;
+  --motion-scale: 1;
+  --shape-opacity: 0.35;
+  --before-opacity: 1;
+  --after-opacity: 0.78;
+  --ui-brightness: 1;
+  --cell-ink: #070707;
+}
+
+:root[data-theme="sunset"] {
+  --bg: #f8f1eb;
+  --bg-top: #eedbcf;
+  --bg-corner: #f2e0d2;
+  --bg-bottom: #f4e8dc;
+  --panel: #ffffff;
+  --ink: #3b2b26;
+  --muted: #7a5f57;
+  --accent: #cc6f52;
+  --accent-2: #b88b4d;
+  --ok: #3f855f;
+  --bad: #cb3d3d;
+  --shadow: 0 14px 30px rgba(88, 56, 46, 0.14);
+  --ring: 0 0 0 4px rgba(204, 111, 82, 0.24);
+  --wave-1: rgba(204, 111, 82, 0.15);
+  --wave-2: rgba(184, 139, 77, 0.14);
+  --wave-3: rgba(206, 172, 122, 0.14);
+  --shape-a-1: #dfb6a4;
+  --shape-a-2: #cd9f88;
+  --shape-b-1: #e3c59b;
+  --shape-b-2: #d3af7d;
+  --ink-deco: #2d1f1a;
+  --ink-outline: rgba(32, 19, 15, 0.88);
+  --doodle-stroke: #1a1412;
+  --doodle-fill-a: #d09173;
+  --doodle-fill-b: #d5b06f;
+  --doodle-fill-c: #ba847d;
+  --doodle-fill-d: #c9a07b;
+  --cell-ink: #0d0a09;
+}
+
+:root[data-theme="ocean"] {
+  --bg: #edf4f6;
+  --bg-top: #d5e5ea;
+  --bg-corner: #d7ece6;
+  --bg-bottom: #e2edf0;
+  --panel: #ffffff;
+  --ink: #203741;
+  --muted: #4b6673;
+  --accent: #2f8ca6;
+  --accent-2: #2f9b88;
+  --ok: #2f7f74;
+  --bad: #cc4b4b;
+  --shadow: 0 14px 30px rgba(33, 66, 82, 0.14);
+  --ring: 0 0 0 4px rgba(47, 140, 166, 0.22);
+  --wave-1: rgba(47, 140, 166, 0.14);
+  --wave-2: rgba(47, 155, 136, 0.13);
+  --wave-3: rgba(140, 175, 191, 0.14);
+  --shape-a-1: #9ac4cf;
+  --shape-a-2: #73afbf;
+  --shape-b-1: #a5cfcc;
+  --shape-b-2: #82bab2;
+  --ink-deco: #112835;
+  --ink-outline: rgba(11, 29, 40, 0.9);
+  --doodle-stroke: #102433;
+  --doodle-fill-a: #6aaeb6;
+  --doodle-fill-b: #9fbe7a;
+  --doodle-fill-c: #6f9dc8;
+  --doodle-fill-d: #88bdb4;
+  --cell-ink: #060a0c;
+}
+
+:root[data-theme="graphite"] {
+  --bg: #eef1f3;
+  --bg-top: #d8dee2;
+  --bg-corner: #dae3e5;
+  --bg-bottom: #e3e8ec;
+  --panel: #ffffff;
+  --ink: #2b353a;
+  --muted: #5d6d72;
+  --accent: #5b7fa8;
+  --accent-2: #5a9c90;
+  --ok: #4d8a74;
+  --bad: #be4b5b;
+  --shadow: 0 14px 30px rgba(46, 59, 67, 0.15);
+  --ring: 0 0 0 4px rgba(91, 127, 168, 0.24);
+  --wave-1: rgba(91, 127, 168, 0.14);
+  --wave-2: rgba(90, 156, 144, 0.13);
+  --wave-3: rgba(171, 188, 197, 0.16);
+  --shape-a-1: #b6c2ca;
+  --shape-a-2: #9eafb9;
+  --shape-b-1: #bdcbc5;
+  --shape-b-2: #9eb3a8;
+  --ink-deco: #1d252b;
+  --ink-outline: rgba(18, 24, 30, 0.86);
+  --doodle-stroke: #1b242d;
+  --doodle-fill-a: #95adb9;
+  --doodle-fill-b: #bcc68d;
+  --doodle-fill-c: #7f98a7;
+  --doodle-fill-d: #aebc91;
+  --cell-ink: #080b0d;
+}
+
+:root[data-theme="berry"] {
+  --bg: #f6edf3;
+  --bg-top: #ecd8e5;
+  --bg-corner: #e6d7e7;
+  --bg-bottom: #f0e4ee;
+  --panel: #ffffff;
+  --ink: #3c2335;
+  --muted: #75566c;
+  --accent: #b14f8f;
+  --accent-2: #8c62c9;
+  --ok: #2f8a68;
+  --bad: #c24663;
+  --shadow: 0 14px 30px rgba(79, 40, 69, 0.15);
+  --ring: 0 0 0 4px rgba(177, 79, 143, 0.22);
+  --wave-1: rgba(177, 79, 143, 0.14);
+  --wave-2: rgba(140, 98, 201, 0.13);
+  --wave-3: rgba(214, 144, 177, 0.14);
+  --shape-a-1: #d8afd1;
+  --shape-a-2: #c58bbc;
+  --shape-b-1: #d8b8df;
+  --shape-b-2: #bb95d2;
+  --ink-deco: #26121f;
+  --ink-outline: rgba(30, 14, 25, 0.88);
+  --doodle-stroke: #26141f;
+  --doodle-fill-a: #bf7daf;
+  --doodle-fill-b: #a98ad7;
+  --doodle-fill-c: #9d5e8c;
+  --doodle-fill-d: #cca3d4;
+  --cell-ink: #0c070a;
+}
+
+:root[data-theme="citrus"] {
+  --bg: #f4f7ea;
+  --bg-top: #e2efd0;
+  --bg-corner: #dcebd3;
+  --bg-bottom: #ecf2de;
+  --panel: #ffffff;
+  --ink: #2d3b24;
+  --muted: #62764d;
+  --accent: #78ad34;
+  --accent-2: #e29b2f;
+  --ok: #378454;
+  --bad: #c24b3e;
+  --shadow: 0 14px 30px rgba(56, 71, 43, 0.14);
+  --ring: 0 0 0 4px rgba(120, 173, 52, 0.22);
+  --wave-1: rgba(120, 173, 52, 0.15);
+  --wave-2: rgba(226, 155, 47, 0.12);
+  --wave-3: rgba(149, 187, 101, 0.14);
+  --shape-a-1: #c8dea3;
+  --shape-a-2: #b2d180;
+  --shape-b-1: #e2d38f;
+  --shape-b-2: #d7be70;
+  --ink-deco: #202b17;
+  --ink-outline: rgba(25, 34, 18, 0.86);
+  --doodle-stroke: #1e2916;
+  --doodle-fill-a: #9ac66c;
+  --doodle-fill-b: #d8bf6a;
+  --doodle-fill-c: #7cab53;
+  --doodle-fill-d: #c9db91;
+  --cell-ink: #080b06;
+}
+
+:root[data-theme="midnight"] {
+  --bg: #e9edf5;
+  --bg-top: #d3daea;
+  --bg-corner: #cfd8e8;
+  --bg-bottom: #dde4f1;
+  --panel: #ffffff;
+  --ink: #1f2d44;
+  --muted: #50617b;
+  --accent: #3f6fd7;
+  --accent-2: #2f94b5;
+  --ok: #2e7f73;
+  --bad: #c44755;
+  --shadow: 0 14px 30px rgba(34, 49, 79, 0.16);
+  --ring: 0 0 0 4px rgba(63, 111, 215, 0.23);
+  --wave-1: rgba(63, 111, 215, 0.14);
+  --wave-2: rgba(47, 148, 181, 0.12);
+  --wave-3: rgba(117, 143, 207, 0.14);
+  --shape-a-1: #aabce7;
+  --shape-a-2: #8ea6dd;
+  --shape-b-1: #9fc7d9;
+  --shape-b-2: #7fb0c7;
+  --ink-deco: #121a29;
+  --ink-outline: rgba(14, 21, 35, 0.9);
+  --doodle-stroke: #111b2c;
+  --doodle-fill-a: #6f92dc;
+  --doodle-fill-b: #77b7cd;
+  --doodle-fill-c: #5a79c7;
+  --doodle-fill-d: #96b6df;
+  --cell-ink: #05080f;
+}
+
+:root[data-theme="sand"] {
+  --bg: #f7f1e7;
+  --bg-top: #ecdfc9;
+  --bg-corner: #e9dfd0;
+  --bg-bottom: #f1e8d8;
+  --panel: #ffffff;
+  --ink: #3b3126;
+  --muted: #7a6754;
+  --accent: #bf8a4a;
+  --accent-2: #8a9d57;
+  --ok: #4a835f;
+  --bad: #c0574b;
+  --shadow: 0 14px 30px rgba(73, 57, 39, 0.14);
+  --ring: 0 0 0 4px rgba(191, 138, 74, 0.24);
+  --wave-1: rgba(191, 138, 74, 0.15);
+  --wave-2: rgba(138, 157, 87, 0.13);
+  --wave-3: rgba(199, 165, 116, 0.14);
+  --shape-a-1: #dfc59f;
+  --shape-a-2: #cfaf81;
+  --shape-b-1: #d6c89e;
+  --shape-b-2: #bfaf86;
+  --ink-deco: #241d14;
+  --ink-outline: rgba(30, 23, 15, 0.9);
+  --doodle-stroke: #271f16;
+  --doodle-fill-a: #c89f68;
+  --doodle-fill-b: #a7bb71;
+  --doodle-fill-c: #b78862;
+  --doodle-fill-d: #d4be92;
+  --cell-ink: #0d0a06;
+}
+
+:root[data-theme="aurora"] {
+  --bg: #eef5f1;
+  --bg-top: #d8ece7;
+  --bg-corner: #d5e7ef;
+  --bg-bottom: #e3eef3;
+  --panel: #ffffff;
+  --ink: #1f3340;
+  --muted: #4f6878;
+  --accent: #2ea37f;
+  --accent-2: #4d84d6;
+  --ok: #25876d;
+  --bad: #c44b5c;
+  --shadow: 0 14px 30px rgba(31, 60, 82, 0.14);
+  --ring: 0 0 0 4px rgba(46, 163, 127, 0.22);
+  --wave-1: rgba(46, 163, 127, 0.13);
+  --wave-2: rgba(77, 132, 214, 0.13);
+  --wave-3: rgba(128, 178, 205, 0.13);
+  --shape-a-1: #9fdcc9;
+  --shape-a-2: #79c9b5;
+  --shape-b-1: #a6cde8;
+  --shape-b-2: #86b8dc;
+  --ink-deco: #12232f;
+  --ink-outline: rgba(14, 28, 36, 0.9);
+  --doodle-stroke: #112330;
+  --doodle-fill-a: #70c8a8;
+  --doodle-fill-b: #6ca2da;
+  --doodle-fill-c: #4ca48f;
+  --doodle-fill-d: #95c5e5;
+  --cell-ink: #060b0f;
+}
+
+:root[data-theme="coral"] {
+  --bg: #f7efeb;
+  --bg-top: #f0ddd3;
+  --bg-corner: #f2e4d8;
+  --bg-bottom: #f3e9df;
+  --panel: #ffffff;
+  --ink: #3d2d29;
+  --muted: #7b5f58;
+  --accent: #de6f5a;
+  --accent-2: #d58d45;
+  --ok: #3e875f;
+  --bad: #c8414f;
+  --shadow: 0 14px 30px rgba(82, 54, 45, 0.14);
+  --ring: 0 0 0 4px rgba(222, 111, 90, 0.23);
+  --wave-1: rgba(222, 111, 90, 0.14);
+  --wave-2: rgba(213, 141, 69, 0.13);
+  --wave-3: rgba(222, 175, 129, 0.13);
+  --shape-a-1: #e6b6a8;
+  --shape-a-2: #db9d89;
+  --shape-b-1: #eac9a8;
+  --shape-b-2: #deb787;
+  --ink-deco: #2a1c18;
+  --ink-outline: rgba(34, 21, 17, 0.88);
+  --doodle-stroke: #2a1b17;
+  --doodle-fill-a: #df8f7b;
+  --doodle-fill-b: #d6ac73;
+  --doodle-fill-c: #cc6e62;
+  --doodle-fill-d: #e0be95;
+  --cell-ink: #0c0706;
+}
+
+:root[data-theme="forest"] {
+  --bg: #edf4eb;
+  --bg-top: #d7e8d2;
+  --bg-corner: #d4e4d8;
+  --bg-bottom: #e4eee1;
+  --panel: #ffffff;
+  --ink: #243727;
+  --muted: #556a57;
+  --accent: #3c9a4e;
+  --accent-2: #5a8b3f;
+  --ok: #2d7f4a;
+  --bad: #bd4a4f;
+  --shadow: 0 14px 30px rgba(38, 65, 41, 0.14);
+  --ring: 0 0 0 4px rgba(60, 154, 78, 0.22);
+  --wave-1: rgba(60, 154, 78, 0.14);
+  --wave-2: rgba(90, 139, 63, 0.12);
+  --wave-3: rgba(121, 170, 110, 0.13);
+  --shape-a-1: #abd4ac;
+  --shape-a-2: #88bf8d;
+  --shape-b-1: #bdd8a9;
+  --shape-b-2: #a0c086;
+  --ink-deco: #18261b;
+  --ink-outline: rgba(20, 31, 21, 0.9);
+  --doodle-stroke: #1a291d;
+  --doodle-fill-a: #7ab47e;
+  --doodle-fill-b: #9fc374;
+  --doodle-fill-c: #599a67;
+  --doodle-fill-d: #b4d29a;
+  --cell-ink: #070b07;
+}
+
+:root[data-theme="violet"] {
+  --bg: #f2eef8;
+  --bg-top: #e1d8ef;
+  --bg-corner: #ddd9ef;
+  --bg-bottom: #e9e3f3;
+  --panel: #ffffff;
+  --ink: #312842;
+  --muted: #645a79;
+  --accent: #7f62cf;
+  --accent-2: #b26db2;
+  --ok: #3f856e;
+  --bad: #c04864;
+  --shadow: 0 14px 30px rgba(58, 48, 86, 0.15);
+  --ring: 0 0 0 4px rgba(127, 98, 207, 0.23);
+  --wave-1: rgba(127, 98, 207, 0.14);
+  --wave-2: rgba(178, 109, 178, 0.12);
+  --wave-3: rgba(176, 148, 219, 0.13);
+  --shape-a-1: #c0afe3;
+  --shape-a-2: #a78dd5;
+  --shape-b-1: #d2b9da;
+  --shape-b-2: #bb9bc9;
+  --ink-deco: #21192f;
+  --ink-outline: rgba(27, 20, 39, 0.88);
+  --doodle-stroke: #21172f;
+  --doodle-fill-a: #a184d9;
+  --doodle-fill-b: #bb88c7;
+  --doodle-fill-c: #7f68be;
+  --doodle-fill-d: #d1b0df;
+  --cell-ink: #08070e;
+}
+
+:root[data-theme="ice"] {
+  --bg: #edf6f7;
+  --bg-top: #d7ebef;
+  --bg-corner: #d2e7ef;
+  --bg-bottom: #e0eef2;
+  --panel: #ffffff;
+  --ink: #1f3442;
+  --muted: #527082;
+  --accent: #4a95c8;
+  --accent-2: #4eb0b5;
+  --ok: #2f8178;
+  --bad: #c34d58;
+  --shadow: 0 14px 30px rgba(30, 66, 83, 0.14);
+  --ring: 0 0 0 4px rgba(74, 149, 200, 0.22);
+  --wave-1: rgba(74, 149, 200, 0.14);
+  --wave-2: rgba(78, 176, 181, 0.12);
+  --wave-3: rgba(144, 197, 217, 0.14);
+  --shape-a-1: #a7cfe4;
+  --shape-a-2: #83b9d7;
+  --shape-b-1: #a9dde1;
+  --shape-b-2: #86c8ce;
+  --ink-deco: #142430;
+  --ink-outline: rgba(14, 30, 40, 0.88);
+  --doodle-stroke: #122432;
+  --doodle-fill-a: #7db7d8;
+  --doodle-fill-b: #84ccd0;
+  --doodle-fill-c: #5f9dc6;
+  --doodle-fill-d: #9fd9df;
+  --cell-ink: #060b0f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", "Trebuchet MS", "Verdana", sans-serif;
+  background:
+    radial-gradient(circle at 14% 9%, color-mix(in srgb, var(--bg-top) 88%, #ffffff) 0%, color-mix(in srgb, var(--bg-top) 0%, transparent) 48%),
+    radial-gradient(circle at 84% 86%, color-mix(in srgb, var(--bg-corner) 86%, #ffffff) 0%, color-mix(in srgb, var(--bg-corner) 0%, transparent) 44%),
+    linear-gradient(145deg, color-mix(in srgb, var(--bg) 78%, #ffffff) 0%, var(--bg) 54%, var(--bg-bottom) 100%);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
+  filter: brightness(var(--ui-brightness));
+  transition: filter 180ms ease;
+}
+
+.bg-cells {
+  display: none;
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -2;
+  border-radius: 58% 42% 63% 37% / 42% 58% 44% 56%;
+  opacity: calc(var(--shape-opacity) + 0.16);
+  box-shadow: 0 20px 42px rgba(20, 52, 42, 0.12);
+  filter: saturate(1.08);
+  transform-origin: center;
+  animation: doodleFloat calc(16s / var(--motion-scale)) ease-in-out infinite;
+}
+
+.bg-shape,
+.bg-ink {
+  display: block;
+}
+
+.bg-shape::before,
+.bg-shape::after {
+  content: none;
+}
+
+.bg-1 {
+  width: min(44vw, 520px);
+  height: min(23vw, 290px);
+  background: radial-gradient(circle at 28% 32%, var(--shape-a-1) 0, var(--shape-a-2) 58%, rgba(255, 255, 255, 0) 100%);
+  top: 22px;
+  left: -34px;
+  transform: rotate(-12deg);
+  animation-delay: 0s;
+}
+
+.bg-1::before {
+  content: none;
+}
+
+.bg-1::after {
+  content: none;
+}
+
+.bg-2 {
+  width: min(36vw, 410px);
+  height: min(36vw, 410px);
+  background: radial-gradient(circle at 42% 38%, var(--shape-b-1) 0, var(--shape-b-2) 56%, rgba(255, 255, 255, 0) 100%);
+  bottom: -36px;
+  right: -34px;
+  transform: rotate(10deg);
+  animation-delay: -6s;
+}
+
+.bg-2::before {
+  content: none;
+}
+
+.bg-2::after {
+  content: none;
+}
+
+.bg-ink {
+  position: fixed;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 999px;
+  opacity: calc(var(--shape-opacity) + 0.08);
+  animation: inkDrift calc(22s / var(--motion-scale)) ease-in-out infinite;
+  filter: blur(2px);
+}
+
+.ink-a {
+  left: 22%;
+  top: 20%;
+  width: 210px;
+  height: 92px;
+  background: linear-gradient(140deg, var(--wave-1), rgba(255, 255, 255, 0));
+  transform: rotate(-10deg);
+}
+
+.ink-a::before,
+.ink-a::after {
+  content: none;
+}
+
+.ink-a::before {
+  content: none;
+}
+
+.ink-a::after {
+  content: none;
+}
+
+.ink-b {
+  left: 8%;
+  bottom: 12%;
+  width: 180px;
+  height: 84px;
+  background: linear-gradient(132deg, var(--wave-2), rgba(255, 255, 255, 0));
+  transform: rotate(-16deg);
+}
+
+.ink-c {
+  right: 10%;
+  top: 24%;
+  width: 220px;
+  height: 98px;
+  background: linear-gradient(145deg, var(--wave-3), rgba(255, 255, 255, 0));
+  transform: rotate(9deg);
+  animation-delay: -9s;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  inset: -12vh -8vw;
+  background:
+    radial-gradient(circle at 20% 28%, var(--wave-1) 0%, rgba(56, 184, 131, 0) 56%),
+    radial-gradient(circle at 78% 24%, var(--wave-2) 0%, rgba(28, 176, 246, 0) 52%),
+    radial-gradient(circle at 62% 76%, var(--wave-3) 0%, rgba(253, 179, 41, 0) 48%);
+  clip-path: polygon(0% 26%, 16% 11%, 33% 18%, 48% 10%, 68% 24%, 82% 14%, 100% 26%, 100% 100%, 0% 100%);
+  transform-origin: 50% 50%;
+  opacity: var(--before-opacity);
+  animation: waveShiftA calc(22s / var(--motion-scale)) ease-in-out infinite;
+}
+
+body::after {
+  inset: -16vh -10vw;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.32) 37%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(148deg, rgba(56, 184, 131, 0.1) 10%, rgba(28, 176, 246, 0.07) 54%, rgba(253, 179, 41, 0.08) 92%);
+  clip-path: polygon(0% 66%, 11% 60%, 24% 67%, 35% 56%, 52% 64%, 68% 54%, 84% 61%, 100% 53%, 100% 100%, 0% 100%);
+  opacity: var(--after-opacity);
+  animation: waveShiftB calc(28s / var(--motion-scale)) ease-in-out infinite;
+}
+
+.app {
+  width: min(980px, 92vw);
+  margin: 1.5rem auto 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.top {
+  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #0f9f6f), var(--accent-2));
+  color: white;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  animation: rise 360ms ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.top p {
+  margin: 0.4rem 0 0;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+}
+
+.status .pill {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  box-shadow: var(--shadow);
+  font-size: 0.92rem;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid #d5ebdc;
+  padding: 1rem;
+  animation: rise 320ms ease-out;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+#question-text {
+  font-size: 1.1rem;
+  margin: 0.3rem 0 1rem;
+}
+
+#answer-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#answer-input {
+  font-size: 1rem;
+  border: 2px solid #bddfc8;
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: #f9fffb;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 84%, #0f6b43), color-mix(in srgb, var(--accent) 70%, #0f6b43));
+  color: white;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 36%, transparent);
+  transition: transform 120ms ease, opacity 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+button:focus-visible,
+.level-select:focus-visible,
+#answer-input:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.actions {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ghost {
+  background: linear-gradient(120deg, var(--accent-2), color-mix(in srgb, var(--accent-2) 70%, #16518f));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent-2) 38%, transparent);
+}
+
+.level-pick {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.motion-slider {
+  width: 100%;
+  accent-color: var(--accent-2);
+}
+
+.slider-help {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.settings-gear {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1400;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.boost-timer {
+  position: fixed;
+  top: 70px;
+  right: 8px;
+  z-index: 1390;
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  padding: 0.2rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 34%, #b9d5ea);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent-2) 13%, #ffffff), #ffffff);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--accent-2) 26%, transparent);
+  color: #174266;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  display: grid;
+  place-items: center;
+  line-height: 1.05;
+  white-space: pre-line;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.boost-timer.pause-timer {
+  top: 136px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #d3d6bf);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 14%, #ffffff), #ffffff);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 22%, transparent);
+  color: color-mix(in srgb, var(--ink) 70%, #2d432f);
+}
+
+.boost-timer.is-hidden,
+.boost-timer.is-hidden-by-modal {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.trophy-btn {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1400;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.streak-badge-strip {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  z-index: 1330;
+  width: min(220px, calc(100vw - 24px));
+  border: 1px solid #d4e6da;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(13, 27, 21, 0.16);
+  backdrop-filter: blur(3px);
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.38rem;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.streak-badge-strip.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.streak-badge-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.streak-badge-list {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.streak-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #cee6d7;
+  border-radius: 10px;
+  padding: 0.35rem 0.45rem;
+  background: #eef7f1;
+}
+
+.streak-badge-item.unlocked {
+  border-color: color-mix(in srgb, var(--accent) 32%, #9dcdb0);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 16%, #e9f6ee), #f9fff8);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.badge-shield {
+  --shield-color: #7f8ea6;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--shield-color) 35%, transparent));
+  color: var(--shield-color);
+}
+
+.streak-badge-copy {
+  display: grid;
+  gap: 0.06rem;
+}
+
+.streak-badge-copy strong {
+  font-size: 0.75rem;
+  color: #193f35;
+}
+
+.streak-badge-copy span {
+  font-size: 0.68rem;
+  color: #4d6f64;
+  font-weight: 700;
+}
+
+.streak-badge-empty {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #4d6f64;
+  font-weight: 700;
+}
+
+.trophy-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.settings-gear.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+}
+
+.trophy-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+}
+
+.trophy-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 17, 27, 0.44);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-start;
+  z-index: 1360;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+
+.trophy-modal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.trophy-page {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, #f4fff8 0%, #e8f5ff 52%, #f7f3ff 100%);
+  padding: 1rem;
+  transform: translateX(-100%);
+  opacity: 1;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  overflow-y: auto;
+}
+
+.trophy-modal.show .trophy-page {
+  transform: translateX(0);
+}
+
+.trophy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.trophy-head h2 {
+  margin: 0;
+}
+
+.trophy-shell {
+  min-height: calc(100vh - 110px);
+  border: 1px solid #cfe3d8;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.74);
+  padding: 0.95rem;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.trophy-stats {
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid #d7e9df;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 0.7rem 0.85rem;
+  box-shadow: 0 10px 22px rgba(27, 62, 48, 0.09);
+}
+
+.code-card {
+  border: 1px solid #d7e9df;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 0.7rem 0.85rem;
+  box-shadow: 0 10px 22px rgba(24, 60, 43, 0.08);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.code-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.code-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+}
+
+.code-input {
+  border: 2px solid #bddfc8;
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: #f7fffa;
+  color: var(--ink);
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.code-input:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.trophy-selected-class {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.trophy-selected-rank {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.trophy-selected-xp {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.reward-card {
+  border: 1px solid #d4e7dd;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 0.75rem 0.85rem 0.8rem;
+  box-shadow: 0 10px 22px rgba(24, 60, 43, 0.08);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.reward-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.reward-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.reward-pct {
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: var(--accent-2);
+}
+
+.xp-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, #ebf6ef);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, #d3e9da);
+}
+
+.xp-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  transition: width 260ms ease;
+}
+
+.reward-next,
+.reward-meta {
+  margin: 0;
+}
+
+.reward-next {
+  font-weight: 700;
+}
+
+.reward-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.claim-btn {
+  margin-top: 0.2rem;
+}
+
+.claim-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.settings-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 24, 37, 0.36);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1350;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+
+.settings-modal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.settings-panel {
+  width: min(420px, 95vw);
+  height: 100%;
+  background: var(--panel);
+  border-left: 1px solid #d4e6da;
+  box-shadow: -22px 0 40px rgba(27, 44, 40, 0.2);
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  overflow-y: auto;
+  transform: translateX(104%);
+  transition: transform 0.33s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.settings-modal.show .settings-panel {
+  transform: translateX(0);
+}
+
+.settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.15rem;
+}
+
+.settings-head h2 {
+  margin: 0;
+}
+
+.level-select {
+  border: 2px solid #bddfc8;
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: #f7fffa;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.start-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 61, 38, 0.4);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 1rem;
+}
+
+.start-modal.show {
+  display: flex;
+}
+
+.start-card {
+  width: min(520px, 96vw);
+  background: #fffdfd;
+  border-radius: 18px;
+  border: 1px solid #d3e9da;
+  box-shadow: 0 24px 48px rgba(21, 61, 39, 0.24);
+  padding: 1.1rem 1.1rem 1.2rem;
+  animation: rise 220ms ease-out;
+}
+
+.start-kicker {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #1497d6;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.start-card h2 {
+  margin: 0.4rem 0 0.35rem;
+}
+
+.start-help {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+}
+
+.modal-label {
+  display: block;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.42rem;
+}
+
+.modal-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.feedback {
+  min-height: 1.3rem;
+  margin: 0.8rem 0 0;
+  font-weight: 700;
+}
+
+.feedback.ok {
+  color: var(--ok);
+}
+
+.feedback.bad {
+  color: var(--bad);
+}
+
+.summary-card {
+  display: none;
+  margin-top: 0.9rem;
+  border: 1px solid #d4e6da;
+  border-radius: 12px;
+  background: #f9fffc;
+  padding: 0.85rem 0.9rem;
+}
+
+.summary-card.show {
+  display: block;
+  animation: rise 240ms ease-out;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rank-badge {
+  border-radius: 999px;
+  padding: 0.24rem 0.58rem;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.rank-s {
+  background: linear-gradient(120deg, #e79b1d, #f06f4e);
+}
+
+.rank-a {
+  background: linear-gradient(120deg, #3b9f7f, #3a7ec9);
+}
+
+.rank-b {
+  background: linear-gradient(120deg, #4f87c6, #6b72cc);
+}
+
+.rank-c {
+  background: linear-gradient(120deg, #8f8ea2, #7d8e96);
+}
+
+.rank-d {
+  background: linear-gradient(120deg, #7d8891, #67737d);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.45rem;
+}
+
+.summary-item {
+  background: #ffffff;
+  border: 1px solid #d6e8dd;
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 0.77rem;
+  margin: 0;
+}
+
+.summary-value {
+  margin: 0.12rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.summary-levels {
+  margin: 0.7rem 0 0;
+  padding-left: 1rem;
+}
+
+.summary-levels li {
+  margin: 0.2rem 0;
+}
+
+.result-popup {
+  position: fixed;
+  left: 50%;
+  top: 1rem;
+  transform: translateX(-50%) translateY(-16px);
+  min-width: min(92vw, 420px);
+  max-width: 92vw;
+  background: #ffffff;
+  border: 2px solid #bfe1cb;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.result-popup.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.result-popup.ok {
+  border-color: #93d7af;
+  background: #f2fff7;
+}
+
+.result-popup.bad {
+  border-color: #f2b2b2;
+  background: #fff6f6;
+}
+
+.result-popup-title {
+  margin: 0;
+  font-weight: 800;
+}
+
+.result-popup-text {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.badge-popup {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  z-index: 1385;
+  width: min(260px, calc(100vw - 24px));
+  border: 1px solid #cfe4d7;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 28px rgba(10, 25, 20, 0.2);
+  backdrop-filter: blur(3px);
+  padding: 0.55rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.98);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.badge-popup.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.badge-popup-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.badge-popup-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.badge-popup-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid #d2e6db;
+  border-radius: 11px;
+  padding: 0.36rem 0.42rem;
+  background: linear-gradient(130deg, #f4fff8, #f9fbff);
+}
+
+.badge-popup-shield {
+  --shield-color: #7f8ea6;
+  width: 40px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.82rem;
+  line-height: 1;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--shield-color) 86%, #ffffff), color-mix(in srgb, var(--shield-color) 72%, #111111));
+  clip-path: polygon(50% 0%, 92% 15%, 92% 62%, 50% 100%, 8% 62%, 8% 15%);
+  box-shadow: 0 6px 12px color-mix(in srgb, var(--shield-color) 30%, transparent);
+}
+
+.badge-popup-copy {
+  display: grid;
+  gap: 0.03rem;
+}
+
+.badge-popup-copy strong {
+  font-size: 0.76rem;
+  color: #173d33;
+}
+
+.badge-popup-copy span {
+  font-size: 0.69rem;
+  color: #4e6f63;
+  font-weight: 700;
+}
+
+#history {
+  margin: 0;
+  padding-left: 1.1rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#history li {
+  margin-bottom: 0.35rem;
+}
+
+.rank-board-card {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--panel) 92%, #f2fff8) 0%, color-mix(in srgb, var(--panel) 96%, #ffffff) 100%);
+}
+
+.rank-board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.rank-board-head h2 {
+  margin: 0;
+}
+
+.rank-board-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.class-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+}
+
+.class-rank-row {
+  border: 1px solid #d7e9df;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 0.65rem 0.72rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 6px 16px rgba(24, 60, 43, 0.08);
+}
+
+.class-rank-row.is-active {
+  border-color: color-mix(in srgb, var(--accent) 45%, #ffffff);
+  background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.class-rank-main {
+  min-width: 0;
+}
+
+.class-rank-class {
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.class-rank-xp {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin-top: 0.2rem;
+}
+
+.class-rank-rank {
+  border-radius: 999px;
+  padding: 0.24rem 0.56rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--accent-2), color-mix(in srgb, var(--accent) 72%, var(--accent-2)));
+  color: #fff;
+  white-space: nowrap;
+}
+
+@keyframes cellDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-1.2vmax, 1vmax, 0) scale(1.14) rotate(-1.2deg);
+  }
+  75% {
+    transform: translate3d(1.6vmax, -1.1vmax, 0) scale(1.08) rotate(1.6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+}
+
+@keyframes cellDriftB {
+  0% {
+    transform: scale(1.2) translate(1.6vmax, -0.9vmax) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.14) translate(-1.3vmax, 1.5vmax) rotate(1.2deg);
+  }
+  80% {
+    transform: scale(1.23) translate(2vmax, 0.9vmax) rotate(-1.3deg);
+  }
+  100% {
+    transform: scale(1.2) translate(1.6vmax, -0.9vmax) rotate(0deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes doodleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 58% 42% 63% 37% / 42% 58% 44% 56%;
+  }
+  35% {
+    transform: translate3d(13px, 9px, 0) scale(1.04) rotate(4deg);
+    border-radius: 42% 58% 50% 50% / 54% 43% 57% 46%;
+  }
+  70% {
+    transform: translate3d(-12px, 11px, 0) scale(0.99) rotate(-3deg);
+    border-radius: 66% 34% 44% 56% / 38% 62% 41% 59%;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 58% 42% 63% 37% / 42% 58% 44% 56%;
+  }
+}
+
+@keyframes waveShiftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    clip-path: polygon(0% 20%, 18% 9%, 33% 18%, 49% 12%, 65% 25%, 84% 16%, 100% 28%, 100% 100%, 0% 100%);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04) rotate(-1.5deg);
+    clip-path: polygon(0% 24%, 17% 15%, 31% 23%, 47% 16%, 66% 30%, 84% 20%, 100% 32%, 100% 100%, 0% 100%);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    clip-path: polygon(0% 20%, 18% 9%, 33% 18%, 49% 12%, 65% 25%, 84% 16%, 100% 28%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes waveShiftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    clip-path: polygon(0% 64%, 12% 58%, 24% 65%, 36% 54%, 52% 63%, 68% 52%, 83% 60%, 100% 52%, 100% 100%, 0% 100%);
+  }
+  50% {
+    transform: translate3d(0, 20px, 0) scale(1.03) rotate(1.8deg);
+    clip-path: polygon(0% 68%, 13% 61%, 25% 70%, 38% 58%, 53% 68%, 69% 56%, 85% 64%, 100% 56%, 100% 100%, 0% 100%);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    clip-path: polygon(0% 64%, 12% 58%, 24% 65%, 36% 54%, 52% 63%, 68% 52%, 83% 60%, 100% 52%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes inkDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translate3d(10px, -6px, 0) rotate(1.5deg) scale(1.03);
+  }
+  70% {
+    transform: translate3d(-8px, 8px, 0) rotate(-1.6deg) scale(0.98);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trophy-modal,
+  .trophy-page,
+  .trophy-btn,
+  .streak-badge-strip,
+  .settings-gear,
+  .settings-modal,
+  .settings-panel {
+    transition: none !important;
+  }
+
+  .bg-cells::before,
+  .bg-cells::after,
+  .bg-shape,
+  .bg-ink,
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+  :root {
+    --motion-scale: 0.01;
+    --shape-opacity: 0;
+    --before-opacity: 0;
+    --after-opacity: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .bg-1 {
+    width: 220px;
+    height: 100px;
+    top: 16px;
+    left: 10px;
+  }
+
+  .bg-2 {
+    width: 140px;
+    height: 140px;
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .ink-a {
+    left: 20px;
+    top: 64px;
+    width: 108px;
+    height: 46px;
+  }
+
+  .ink-b {
+    left: 66px;
+    top: 108px;
+    width: 82px;
+    height: 52px;
+  }
+
+  .ink-c {
+    right: 42px;
+    bottom: 28px;
+    width: 118px;
+    height: 58px;
+  }
+
+  .settings-gear {
+    width: 46px;
+    height: 46px;
+    font-size: 1.2rem;
+    top: 10px;
+    right: 10px;
+  }
+
+  .boost-timer {
+    top: 64px;
+    right: 6px;
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    padding: 0.18rem;
+    font-size: 0.62rem;
+  }
+
+  .trophy-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 1.2rem;
+    top: 10px;
+    left: 10px;
+  }
+
+  .streak-badge-strip {
+    top: 64px;
+    left: 10px;
+    width: min(200px, calc(100vw - 20px));
+    padding: 0.5rem;
+  }
+
+  .streak-badge-copy strong {
+    font-size: 0.72rem;
+  }
+
+  .streak-badge-copy span {
+    font-size: 0.66rem;
+  }
+
+  .settings-panel {
+    width: min(460px, 100vw);
+  }
+
+  .top h1 {
+    font-size: 1.5rem;
+  }
+
+  .result-popup {
+    top: 0.7rem;
+    min-width: min(95vw, 380px);
+  }
+
+  .badge-popup {
+    top: 64px;
+    left: 10px;
+    width: min(236px, calc(100vw - 20px));
+  }
+
+  .rank-board-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #question-text {
+    font-size: 1rem;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="bg-cells" aria-hidden="true"></div>
+  <button id="trophy-btn" class="trophy-btn" type="button" aria-label="Åbn pokal">
+    <svg class="trophy-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1c0 2.92-1.76 5.2-4.35 5.85A6.01 6.01 0 0 1 13 15.92V18h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.08a6.01 6.01 0 0 1-3.65-4.07C4.76 11.2 3 8.92 3 6a1 1 0 0 1 1-1h2V4Zm12 3v1.7c1.34-.47 2.33-1.54 2.75-3.2H18V7ZM6 7V5.5H3.25C3.67 7.16 4.66 8.23 6 8.7V7Z"/>
+    </svg>
+  </button>
+  <button id="settings-gear-btn" class="settings-gear" type="button" aria-label="Åbn indstillinger">⚙</button>
+  <div id="xp-boost-timer" class="boost-timer is-hidden" aria-live="polite"></div>
+  <div id="pause-reward-timer" class="boost-timer pause-timer is-hidden" aria-live="polite"></div>
+  <section id="trophy-modal" class="trophy-modal" role="dialog" aria-modal="true" aria-labelledby="trophy-title">
+    <div class="trophy-page">
+      <div class="trophy-head">
+        <h2 id="trophy-title">Pokalside</h2>
+        <button id="trophy-close-btn" class="ghost" type="button">Luk</button>
+      </div>
+      <div class="trophy-shell">
+        <label for="trophy-class-select" class="slider-label">Klassetrin</label>
+        <select id="trophy-class-select" class="level-select" aria-label="Vælg klassetrin til pokalside">
+          <option value="0. klasse">0. klasse</option>
+          <option value="1. klasse">1. klasse</option>
+          <option value="2. klasse">2. klasse</option>
+          <option value="3. klasse">3. klasse</option>
+          <option value="4. klasse">4. klasse</option>
+          <option value="5. klasse">5. klasse</option>
+          <option value="6. klasse">6. klasse</option>
+          <option value="7. klasse">7. klasse</option>
+          <option value="8. klasse" selected>8. klasse</option>
+          <option value="9. klasse">9. klasse</option>
+        </select>
+
+        <section class="code-card" aria-live="polite">
+          <h3>Koder</h3>
+          <form id="trophy-code-form" class="code-form" autocomplete="off">
+            <input
+              id="trophy-code-input"
+              class="code-input"
+              type="text"
+              placeholder="Skriv kode her"
+              aria-label="Skriv kode"
+            />
+            <button id="trophy-code-btn" class="ghost" type="submit">Indløs</button>
+          </form>
+          <p id="trophy-code-meta" class="reward-meta">Skriv en kode for at få bonus.</p>
+        </section>
+
+        <div class="trophy-stats">
+          <p id="trophy-selected-class" class="trophy-selected-class">Klasse 8.</p>
+          <p id="trophy-selected-rank" class="trophy-selected-rank">Rank 0</p>
+          <p id="trophy-selected-xp" class="trophy-selected-xp">0 XP</p>
+        </div>
+
+        <section class="reward-card" aria-live="polite">
+          <div class="reward-card-head">
+            <h3>Næste belønning</h3>
+            <span id="trophy-progress-pct" class="reward-pct">0%</span>
+          </div>
+          <div class="xp-track" role="progressbar" aria-label="XP fremgang til næste belønning" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="trophy-progress-fill" class="xp-fill"></div>
+          </div>
+          <p id="trophy-next-reward" class="reward-next">Næste belønning #1: 10 minutter 2x XP</p>
+          <p id="trophy-next-reward-meta" class="reward-meta">Låst op: 0 • Næste ved Rank 5 om 1800 XP.</p>
+          <button id="trophy-claim-btn" class="claim-btn" type="button" disabled>Ingen reward klar</button>
+          <p id="trophy-claim-meta" class="reward-meta">Ingen reward klar endnu.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="settings-modal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-panel">
+      <div class="settings-head">
+        <h2 id="settings-title">Indstillinger</h2>
+        <button id="settings-close-btn" class="ghost" type="button">Luk</button>
+      </div>
+
+      <label for="theme-select" class="slider-label">
+        Farvetema
+      </label>
+      <select id="theme-select" class="level-select" aria-label="Vælg farvetema">
+        <option value="duo">Spilgrøn</option>
+        <option value="sunset">Solnedgang</option>
+        <option value="ocean">Havblå</option>
+        <option value="graphite">Grafit</option>
+        <option value="berry">Bærmix</option>
+        <option value="citrus">Citrus</option>
+        <option value="midnight">Midnat</option>
+        <option value="sand">Sand</option>
+        <option value="aurora">Aurora</option>
+        <option value="coral">Koral</option>
+        <option value="forest">Skov</option>
+        <option value="violet">Violet</option>
+        <option value="ice">Isblå</option>
+      </select>
+
+      <label for="brightness-slider" class="slider-label">
+        Lysstyrke: <span id="brightness-value">100%</span>
+      </label>
+      <input
+        id="brightness-slider"
+        class="motion-slider"
+        type="range"
+        min="75"
+        max="125"
+        step="5"
+        value="100"
+        aria-label="Juster lysstyrke"
+      />
+
+      <label for="motion-slider" class="slider-label">
+        Baggrundsbevægelse: <span id="motion-value">100%</span>
+      </label>
+      <input
+        id="motion-slider"
+        class="motion-slider"
+        type="range"
+        min="0"
+        max="160"
+        step="5"
+        value="100"
+        aria-label="Juster baggrundsbevægelse"
+      />
+
+      <label for="class-select" class="slider-label">
+        Klassetrin
+      </label>
+      <select id="class-select" class="level-select" aria-label="Vælg klassetrin">
+        <option value="0. klasse">0. klasse</option>
+        <option value="1. klasse">1. klasse</option>
+        <option value="2. klasse">2. klasse</option>
+        <option value="3. klasse">3. klasse</option>
+        <option value="4. klasse">4. klasse</option>
+        <option value="5. klasse">5. klasse</option>
+        <option value="6. klasse">6. klasse</option>
+        <option value="7. klasse">7. klasse</option>
+        <option value="8. klasse" selected>8. klasse</option>
+        <option value="9. klasse">9. klasse</option>
+      </select>
+
+      <p class="slider-help">Klassetrin påvirker sværheden efter skoletrin: lavere klasser får lettere opgaver, højere klasser får sværere opgaver. Indstillinger gemmes automatisk.</p>
+    </div>
+  </section>
+  <section id="start-modal" class="start-modal show" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <h2 id="start-title">Vælg level før vi starter</h2>
+      <p class="start-help">Du starter altid på <strong>Let+ (G2)</strong>, og sværheden tilpasser sig undervejs.</p>
+      <label class="modal-label" for="modal-level-select">Level</label>
+      <select id="modal-level-select" class="level-select" aria-label="Vælg startlevel">
+        <option value="1">Level 1: Regnearter</option>
+        <option value="2">Level 2: Brøkregning</option>
+        <option value="3">Level 3: Figurer</option>
+        <option value="4">Level 4: Algebra</option>
+        <option value="5">Level 5: Renter</option>
+      </select>
+      <div class="modal-actions">
+        <button id="start-level-btn" type="button">Start level</button>
+      </div>
+    </div>
+  </section>
+  <aside id="result-popup" class="result-popup" aria-live="polite" aria-atomic="true">
+    <p id="popup-title" class="result-popup-title"></p>
+    <p id="popup-text" class="result-popup-text"></p>
+  </aside>
+  <aside id="badge-popup" class="badge-popup" aria-live="polite" aria-atomic="true">
+    <p id="badge-popup-title" class="badge-popup-title">Nyt badge</p>
+    <div id="badge-popup-list" class="badge-popup-list"></div>
+  </aside>
+  <main class="app">
+    <header class="top">
+      <h1 class="brand">
+        <img class="brand-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIALwAyAMBIgACEQEDEQH/xAAcAAEAAwEBAQEBAAAAAAAAAAAABgcIBQIEAwH/xAA+EAABAwICAwoNBAMBAQAAAAAAAQIDBAUGEQcSNhchMUFRVXSTsbITIlJUYXOEkZSh0dLiFDJxgWKiwXIj/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ALxAAAAAAAAAAAAAAAAAInpAxpS4StuaaktxmRUp6dV/2d/inzAkNdcqC3Na64V1NStd+1Z5WsRfep+tLVU9ZCk1JPFPEvA+J6Oav9oZNu10rbxXSVtxqHz1Ei5uc5fknInoOvgTEtXhq/U88Ejv00kjWVMOfivYq5LvcqcKKBqEAAAAAAAAAAAAAAAAAAAAAAAAAAACK48xnR4Rt2u7Vmr5UVKenz4f8ncjUAY8xpR4Rt+s7Vmr5Wr+np8+H/J3I1PmZxu90rLxcJq64zOmqJVzc5exORE5Bd7pWXm4TV1xndNUSrm5y9iJxInIfEAJTo+wrV4nvkLY41Sip5GvqZuJrc88v5U+bBuFK7FdzSmpG6kDMlnqHJ4sbf8Aq8iGkcPWOhw9bIrfbYvBxM31cv7nu43OXjUDqAAAAAAAAAAAAAAAAAAAAAAAAAADk4qvDLBh6uuj26/6ePNrfKcu81PeqGXrxday9XGavuMyzVEq5ucvAicSInEichpvGtnff8L3C2RKiSzR/wDzzXJNZFRyJ70Qy5V009HUy01VE6KeJytfG9MlaqcQH4kgwbhSuxXc0paRFZAzJZ6hyeLE3/q8iH8wfhS4YruTaajYrIGqiz1Cp4sSf9XkQ0jhyxUGHLZHb7bEjIm77nL+6R3G5y8agf3D1jocPWyK322LUiZvucv7nu43OXjU6gAAAAAAAAAAAAAAAAAAAAAAAAAAAADm3Ow2i6vR9yttJUvTgfLC1zk/s6QA+ejo6WhgSCip4qeFvBHExGtT+kPoAAAAAAAAAAAAAAAAAAAAAAAAAA8ucjUVyqiIm+qqU/ijTJLDWyU+HKWCSGN2r+pqEcqSelrUVN7+SzMWRzy4Xu0dHms7qOVGI3hVdVd5PSZQAsfdmxN5vbOpf943ZsTeb2zqX/eVwALH3ZsTeb2zqX/eN2bE3m9s6l/3lcACx92bE3m9s6l/3jdmxN5vbOpf95XAAsfdmxN5vbOpf943ZsTeb2zqX/eVwALIZpnxKjkV1LbHN408E9M/9y0MA43pMYUsiNj/AE9dAiLNArs0y8pq8adhmcsHQeyd2NkfDn4NlNJ4ZU4NXey+eQGhAAAAAAAAAAAAAAAAeJXsijdJK5GMaiq5zlyRqcqlb3bTJZKOrdBQ0lTWsauSzNVGNX+M99fkdLTJWzUeBqlsLlatRKyFyp5Krmqf3ll/ZnMDUWEMZWnFkEjrc97J40zkp5kRHtTl9KelCKYo0QUF1rpKy1Vi290q6z4Vj148+NU30y/grDRpVy0eObQ+Fyp4SdInJ5TXbyp8zToFKbiFbz3T9Qv1G4hW890/UL9S6wBSm4hW890/UL9RuIVvPdP1C/UusAUpuIVvPdP1C/UbiFbz3T9Qv1LrAFKbiFbz3T9Qv1G4hW890/UL9S6wBS0eg+qV6eFvkKN49WnVV7xY+EcJ2zCNA+Kizc9/jT1MuWs/Ll5ETkJERDSxWTUWA7k+nerHyIyJXJ5LnIi/LNAOLe9MNkoKx9PRU09ejFydKxUaxV9Crw/zkSLB+OLRixj20LpIqmNNZ9PMiI5E5Uy3lQzCd7AlZLQ4ys00Dlaq1kcbsuNrnI1ye5VA1OAAAAAAAAAAAAAr7TjsR7XH2OM9mhNOOxHtcfY4z2B38A7aWXpkfaamMs4B20svTI+01MAAAAAAAAAAAAg+mbYCt9ZF30JwQfTNsBW+si76AZyOthLaqzdPg76HJOthLaqzdPg76AavAAAAAAAAAAAAAV9px2I9rj7HGezQmnHYj2uPscZ7A7+AdtLL0yPtNTGWcA7aWXpkfaamAAAAAAAAAAAAQfTNsBW+si76E4IPpm2ArfWRd9AM5HWwltVZunwd9DknWwltVZunwd9ANXgAAAAAAAAAAAAK+047Ee1x9jjPZoTTjsR7XH2OM9gd/AO2ll6ZH2mpjLOAdtLL0yPtNTAAAAAAAAAAAAIPpm2ArfWRd9CcEH0zbAVvrIu+gGcjrYS2qs3T4O+hyTrYS2qs3T4O+gGrwAAAAAAAAAAAAFfacdiPa4+xxns0Jpx2I9rj7HGewO/gHbSy9Mj7TUxlnAO2ll6ZH2mpgAAAAAAAAAAAEH0zbAVvrIu+hOCD6ZtgK31kXfQDOR1sJbVWbp8HfQ5J1sJbVWbp8HfQDV4AAAAAAAAAAAACDaZqOWrwLUrC1XeAmjlcieSi5KvzzM5mwZo2TRPimYj43orXNcmaOReFFKzu2he1VVW6a3XCeiicuawqxJUb6EXNFy/nMCsdGtJLWY4tDIWqvg50lcqcTW76r8jTxGcHYJtOEo3rQo+WplTVlqZlzc5OROJEI5ijS7bLRXSUdupX3CSJytkkR+pGipwoi5Ln2AWSCm93F/MDfivxG7i/mBvxX4gXICm93F/MDfivxG7i/mBvxX4gXICm93F/MDfivxG7i/mBvxX4gXICm93F/MDfivxG7i/mBvxX4gXIQ7S1SS1eArkyBqudHqSqieS16KvyzUhsenDxk8JYfF49Wq3+6WHhXFNrxfb5JaFc1amrPTyp4zM+JU40XlAy0d7AtJLW4xs0ULVVUrI5HZcTWuRyr7kUtm9aGrRW1jp7dXTUDHrmsKMSRqf+d9FT5kkwbgW1YSR8lIj56uRuq+ol/dlyIicCASoAAAAAAAAAAAAAAAHJxZLUQYXu01GqpOyjldGqcKLqrvoZR4zYUjUcxyORFaqKiovApmDSBaKSy4urqCga5tOxdZjVXPVzTPJPQBGweshkB5B6yGQHkHrIZAeQeshkB5LC0Hyzsxr4OFV8FJTSJKicGSZKi+/L3lfcvoL50IWajpsPOuzGKtZVOdG97lz1WtXeROTlUCywAAAAAAAAAB//2Q==" alt="Fruity logo" />
+        <span>Matematikspil</span>
+      </h1>
+    </header>
+
+    <section class="status" id="status"></section>
+
+    <section class="card" id="game-card">
+      <h2 id="question-title">Klar?</h2>
+      <p id="question-text">Tryk på “Prøv igen” for at starte.</p>
+
+      <form id="answer-form" autocomplete="off">
+        <label for="answer-input">Dit svar</label>
+        <input id="answer-input" type="text" placeholder="Skriv svar her" />
+        <button type="submit">Svar</button>
+      </form>
+
+      <div class="actions">
+        <button id="pick-level-btn" class="ghost" type="button">Vælg level</button>
+        <button id="new-game-btn" class="ghost" type="button">Prøv igen</button>
+      </div>
+
+      <p class="feedback" id="feedback"></p>
+      <section id="test-summary" class="summary-card" aria-live="polite"></section>
+    </section>
+
+    <section class="card rank-board-card">
+      <div class="rank-board-head">
+        <h2>Rank pr. klasse</h2>
+        <p>Din XP og rank i hvert klassetrin.</p>
+      </div>
+      <div id="trophy-content" class="class-rank-grid"></div>
+    </section>
+  </main>
+
+  <script>
+const MAX_GRADE = 3;
+const gradeNames = { 1: "Let", 2: "Let+", 3: "Mellem" };
+const levelNames = {
+  1: "Regnearter",
+  2: "Brøkregning",
+  3: "Figurer",
+  4: "Algebra",
+  5: "Renter",
+};
+const xpByGrade = { 1: 5, 2: 10, 3: 15 };
+const motionStorageKey = "math_game_motion_percent";
+const themeStorageKey = "math_game_theme";
+const brightnessStorageKey = "math_game_brightness_percent";
+const classStorageKey = "math_game_class_level";
+const xpStorageKey = "math_game_total_xp";
+const xpByClassStorageKey = "math_game_xp_by_class";
+const accuracyByClassStorageKey = "math_game_accuracy_by_class";
+const streakByClassStorageKey = "math_game_streak_by_class";
+const streakBadgesByClassStorageKey = "math_game_streak_badges_by_class";
+const rewardClaimsByClassStorageKey = "math_game_reward_claims_by_class";
+const rewardNotifiedByClassStorageKey = "math_game_reward_notified_by_class";
+const rewardBoostsByClassStorageKey = "math_game_reward_boosts_by_class";
+const rewardPausesByClassStorageKey = "math_game_reward_pauses_by_class";
+const motionDefault = 100;
+const motionMin = 0;
+const motionMax = 160;
+const brightnessDefault = 100;
+const brightnessMin = 75;
+const brightnessMax = 125;
+const defaultTheme = "duo";
+const availableThemes = ["duo", "sunset", "ocean", "graphite", "berry", "citrus", "midnight", "sand", "aurora", "coral", "forest", "violet", "ice"];
+const availableClassLevels = ["0. klasse", "1. klasse", "2. klasse", "3. klasse", "4. klasse", "5. klasse", "6. klasse", "7. klasse", "8. klasse", "9. klasse"];
+const defaultClassLevel = "8. klasse";
+const xpRewardCycle = [
+  { id: "xp2x10", label: "10 minutter 2x XP", type: "xp", multiplier: 2, durationMin: 10 },
+  { id: "xp4x5", label: "5 minutter 4x XP", type: "xp", multiplier: 4, durationMin: 5 },
+];
+const pauseRewardCycle = [
+  { id: "pause10", label: "10 minutters pause", type: "pause" },
+  { id: "pause20", label: "20 minutters pause", type: "pause" },
+  { id: "pause30", label: "30 minutters pause", type: "pause" },
+];
+const streakBadgeThresholds = [50, 100, 200, 500, 1000];
+const streakBadgeMeta = {
+  50: { label: "Bronze Badge", color: "#b26a38" },
+  100: { label: "Silver Badge", color: "#8e99ab" },
+  200: { label: "Gold Badge", color: "#d8aa2a" },
+  500: { label: "Platinum Badge", color: "#6db9c4" },
+  1000: { label: "Diamond Badge", color: "#5d8cff" },
+};
+
+const state = {
+  level: 1,
+  startLevel: 1,
+  sessionMaxLevel: 5,
+  testStartRank: 0,
+  questionNumber: 0,
+  grade: 2,
+  score: 0,
+  streak: 0,
+  currentQuestion: null,
+  history: [],
+  stats: null,
+  finished: false,
+  gameStarted: false,
+  studentClass: defaultClassLevel,
+  trophyClass: defaultClassLevel,
+  xpByClass: {},
+  accuracyByClass: {},
+  streakByClass: {},
+  streakBadgesByClass: {},
+  rewardClaimsByClass: {},
+  rewardNotifiedByClass: {},
+  rewardBoostsByClass: {},
+  rewardPausesByClass: {},
+  usedQuestionKeys: new Set(),
+};
+
+const els = {
+  status: document.getElementById("status"),
+  title: document.getElementById("question-title"),
+  text: document.getElementById("question-text"),
+  answerForm: document.getElementById("answer-form"),
+  answerInput: document.getElementById("answer-input"),
+  feedback: document.getElementById("feedback"),
+  summary: document.getElementById("test-summary"),
+  history: document.getElementById("history"),
+  startModal: document.getElementById("start-modal"),
+  modalLevelSelect: document.getElementById("modal-level-select"),
+  pickLevelBtn: document.getElementById("pick-level-btn"),
+  startLevelBtn: document.getElementById("start-level-btn"),
+  newGameBtn: document.getElementById("new-game-btn"),
+  motionSlider: document.getElementById("motion-slider"),
+  motionValue: document.getElementById("motion-value"),
+  resultPopup: document.getElementById("result-popup"),
+  popupTitle: document.getElementById("popup-title"),
+  popupText: document.getElementById("popup-text"),
+  badgePopup: document.getElementById("badge-popup"),
+  badgePopupTitle: document.getElementById("badge-popup-title"),
+  badgePopupList: document.getElementById("badge-popup-list"),
+  streakBadgeStrip: document.getElementById("streak-badge-strip"),
+  streakBadgeTitle: document.getElementById("streak-badge-title"),
+  streakBadgeList: document.getElementById("streak-badge-list"),
+  trophyContent: document.getElementById("trophy-content"),
+  trophyBtn: document.getElementById("trophy-btn"),
+  trophyModal: document.getElementById("trophy-modal"),
+  trophyCloseBtn: document.getElementById("trophy-close-btn"),
+  trophyClassSelect: document.getElementById("trophy-class-select"),
+  trophyCodeForm: document.getElementById("trophy-code-form"),
+  trophyCodeInput: document.getElementById("trophy-code-input"),
+  trophyCodeMeta: document.getElementById("trophy-code-meta"),
+  trophySelectedClass: document.getElementById("trophy-selected-class"),
+  trophySelectedRank: document.getElementById("trophy-selected-rank"),
+  trophySelectedXp: document.getElementById("trophy-selected-xp"),
+  trophyProgressFill: document.getElementById("trophy-progress-fill"),
+  trophyProgressPct: document.getElementById("trophy-progress-pct"),
+  trophyNextReward: document.getElementById("trophy-next-reward"),
+  trophyNextRewardMeta: document.getElementById("trophy-next-reward-meta"),
+  trophyClaimBtn: document.getElementById("trophy-claim-btn"),
+  trophyClaimMeta: document.getElementById("trophy-claim-meta"),
+  settingsGearBtn: document.getElementById("settings-gear-btn"),
+  boostTimerBadge: document.getElementById("xp-boost-timer"),
+  pauseTimerBadge: document.getElementById("pause-reward-timer"),
+  settingsModal: document.getElementById("settings-modal"),
+  settingsCloseBtn: document.getElementById("settings-close-btn"),
+  themeSelect: document.getElementById("theme-select"),
+  brightnessSlider: document.getElementById("brightness-slider"),
+  brightnessValue: document.getElementById("brightness-value"),
+  classSelect: document.getElementById("class-select"),
+};
+
+let popupTimer = null;
+let badgePopupTimer = null;
+let boostTicker = null;
+
+function clampMotion(v) {
+  return Math.max(motionMin, Math.min(motionMax, v));
+}
+
+function clampBrightness(v) {
+  return Math.max(brightnessMin, Math.min(brightnessMax, v));
+}
+
+function clampGrade(v) {
+  return Math.max(1, Math.min(MAX_GRADE, v));
+}
+
+function normalizeClassLevel(classLevel) {
+  const rawClassLevel = typeof classLevel === "string" && classLevel.trim() ? classLevel.trim() : defaultClassLevel;
+  if (availableClassLevels.includes(rawClassLevel)) return rawClassLevel;
+  return defaultClassLevel;
+}
+
+function normalizedXpMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    const raw = Number(rawMap[classLevel]);
+    out[classLevel] = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
+  });
+  return out;
+}
+
+function normalizeAccuracyEntry(rawEntry) {
+  const rawAnswered = Number(rawEntry?.answered);
+  const rawCorrect = Number(rawEntry?.correct);
+  const answered = Number.isFinite(rawAnswered) && rawAnswered > 0 ? Math.floor(rawAnswered) : 0;
+  const correctSafe = Number.isFinite(rawCorrect) && rawCorrect > 0 ? Math.floor(rawCorrect) : 0;
+  const correct = Math.min(answered, correctSafe);
+  return { answered, correct };
+}
+
+function normalizedAccuracyMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    out[classLevel] = normalizeAccuracyEntry(rawMap[classLevel]);
+  });
+  return out;
+}
+
+function normalizedIntegerMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    const raw = Number(rawMap[classLevel]);
+    out[classLevel] = Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+  });
+  return out;
+}
+
+function normalizeRewardBoostEntry(rawEntry) {
+  const rawMultiplier = Number(rawEntry?.multiplier);
+  const rawExpiresAt = Number(rawEntry?.expiresAt);
+  const multiplier = Number.isFinite(rawMultiplier) && rawMultiplier > 1 ? rawMultiplier : 0;
+  const expiresAt = Number.isFinite(rawExpiresAt) ? Math.floor(rawExpiresAt) : 0;
+  const label = typeof rawEntry?.label === "string" ? rawEntry.label : "";
+  if (multiplier <= 1 || expiresAt <= Date.now()) return null;
+  return { multiplier, expiresAt, label };
+}
+
+function normalizedRewardBoostMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    out[classLevel] = normalizeRewardBoostEntry(rawMap[classLevel]);
+  });
+  return out;
+}
+
+function normalizeRewardPauseEntry(rawEntry) {
+  const rawExpiresAt = Number(rawEntry?.expiresAt);
+  const expiresAt = Number.isFinite(rawExpiresAt) ? Math.floor(rawExpiresAt) : 0;
+  const label = typeof rawEntry?.label === "string" ? rawEntry.label : "";
+  if (expiresAt <= Date.now()) return null;
+  return { expiresAt, label };
+}
+
+function normalizedRewardPauseMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    out[classLevel] = normalizeRewardPauseEntry(rawMap[classLevel]);
+  });
+  return out;
+}
+
+function normalizeBadgeList(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  rawList.forEach((value) => {
+    const threshold = Math.floor(Number(value));
+    if (!streakBadgeThresholds.includes(threshold)) return;
+    if (seen.has(threshold)) return;
+    seen.add(threshold);
+    out.push(threshold);
+  });
+  out.sort((a, b) => a - b);
+  return out;
+}
+
+function normalizedBadgeMap(rawMap = {}) {
+  const out = {};
+  availableClassLevels.forEach((classLevel) => {
+    out[classLevel] = normalizeBadgeList(rawMap[classLevel]);
+  });
+  return out;
+}
+
+function getCurrentClassXp() {
+  return Number(state.xpByClass?.[state.studentClass] || 0);
+}
+
+function setCurrentClassXp(nextXp) {
+  state.xpByClass[state.studentClass] = Math.max(0, Math.floor(Number(nextXp) || 0));
+  state.score = getCurrentClassXp();
+}
+
+function saveXp() {
+  try {
+    localStorage.setItem(xpByClassStorageKey, JSON.stringify(normalizedXpMap(state.xpByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function getCurrentClassAccuracyEntry() {
+  return normalizeAccuracyEntry(state.accuracyByClass?.[state.studentClass]);
+}
+
+function getCurrentClassStreak() {
+  return Math.max(0, Math.floor(Number(state.streakByClass?.[state.studentClass] || 0)));
+}
+
+function setCurrentClassStreak(nextStreak, save = true) {
+  const safe = Math.max(0, Math.floor(Number(nextStreak) || 0));
+  state.streakByClass[state.studentClass] = safe;
+  state.streak = safe;
+  if (save) saveStreak();
+}
+
+function getCurrentClassAccuracyPercent() {
+  const { answered, correct } = getCurrentClassAccuracyEntry();
+  if (answered <= 0) return 0;
+  return Math.round((correct / answered) * 100);
+}
+
+function saveAccuracy() {
+  try {
+    localStorage.setItem(accuracyByClassStorageKey, JSON.stringify(normalizedAccuracyMap(state.accuracyByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function saveStreak() {
+  try {
+    localStorage.setItem(streakByClassStorageKey, JSON.stringify(normalizedIntegerMap(state.streakByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function saveStreakBadges() {
+  try {
+    localStorage.setItem(streakBadgesByClassStorageKey, JSON.stringify(normalizedBadgeMap(state.streakBadgesByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function initAccuracy() {
+  let savedMap = normalizedAccuracyMap();
+  try {
+    const rawMap = localStorage.getItem(accuracyByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedAccuracyMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.accuracyByClass = savedMap;
+}
+
+function initStreak() {
+  let savedMap = normalizedIntegerMap();
+  try {
+    const rawMap = localStorage.getItem(streakByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedIntegerMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.streakByClass = savedMap;
+  state.streak = getCurrentClassStreak();
+}
+
+function initStreakBadges() {
+  let savedMap = normalizedBadgeMap();
+  try {
+    const rawMap = localStorage.getItem(streakBadgesByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedBadgeMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.streakBadgesByClass = savedMap;
+}
+
+function getClaimedRewardCount(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  return Math.max(0, Math.floor(Number(state.rewardClaimsByClass?.[safeClass] || 0)));
+}
+
+function getNotifiedRewardCount(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  return Math.max(0, Math.floor(Number(state.rewardNotifiedByClass?.[safeClass] || 0)));
+}
+
+function saveRewardClaims() {
+  try {
+    localStorage.setItem(rewardClaimsByClassStorageKey, JSON.stringify(normalizedIntegerMap(state.rewardClaimsByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function saveRewardNotified() {
+  try {
+    localStorage.setItem(rewardNotifiedByClassStorageKey, JSON.stringify(normalizedIntegerMap(state.rewardNotifiedByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function saveRewardBoosts() {
+  try {
+    localStorage.setItem(rewardBoostsByClassStorageKey, JSON.stringify(normalizedRewardBoostMap(state.rewardBoostsByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function saveRewardPauses() {
+  try {
+    localStorage.setItem(rewardPausesByClassStorageKey, JSON.stringify(normalizedRewardPauseMap(state.rewardPausesByClass)));
+  } catch (_) {
+    // Ignore storage issues and keep runtime-only behavior.
+  }
+}
+
+function initRewardClaims() {
+  let savedMap = normalizedIntegerMap();
+  try {
+    const rawMap = localStorage.getItem(rewardClaimsByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedIntegerMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.rewardClaimsByClass = savedMap;
+}
+
+function initRewardNotified() {
+  let savedMap = normalizedIntegerMap();
+  try {
+    const rawMap = localStorage.getItem(rewardNotifiedByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedIntegerMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.rewardNotifiedByClass = savedMap;
+}
+
+function initRewardBoosts() {
+  let savedMap = normalizedRewardBoostMap();
+  try {
+    const rawMap = localStorage.getItem(rewardBoostsByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedRewardBoostMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.rewardBoostsByClass = savedMap;
+}
+
+function initRewardPauses() {
+  let savedMap = normalizedRewardPauseMap();
+  try {
+    const rawMap = localStorage.getItem(rewardPausesByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedRewardPauseMap(parsed);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.rewardPausesByClass = savedMap;
+}
+
+function getActiveBoostForClass(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const active = normalizeRewardBoostEntry(state.rewardBoostsByClass?.[safeClass]);
+  if (active) return active;
+  if (state.rewardBoostsByClass?.[safeClass]) {
+    state.rewardBoostsByClass[safeClass] = null;
+    saveRewardBoosts();
+  }
+  return null;
+}
+
+function getCurrentClassXpMultiplier() {
+  const activeBoost = getActiveBoostForClass(state.studentClass);
+  return activeBoost ? activeBoost.multiplier : 1;
+}
+
+function getActivePauseForClass(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const active = normalizeRewardPauseEntry(state.rewardPausesByClass?.[safeClass]);
+  if (active) return active;
+  if (state.rewardPausesByClass?.[safeClass]) {
+    state.rewardPausesByClass[safeClass] = null;
+    saveRewardPauses();
+  }
+  return null;
+}
+
+function recordClassAnswer(wasCorrect) {
+  const entry = getCurrentClassAccuracyEntry();
+  entry.answered += 1;
+  if (wasCorrect) entry.correct += 1;
+  state.accuracyByClass[state.studentClass] = entry;
+  saveAccuracy();
+}
+
+function initXp() {
+  let savedMap = normalizedXpMap();
+  try {
+    const rawMap = localStorage.getItem(xpByClassStorageKey);
+    if (rawMap) {
+      const parsed = JSON.parse(rawMap);
+      if (parsed && typeof parsed === "object") {
+        savedMap = normalizedXpMap(parsed);
+      }
+    } else {
+      const legacy = Number(localStorage.getItem(xpStorageKey));
+      if (Number.isFinite(legacy) && legacy >= 0) {
+        savedMap[state.studentClass] = Math.floor(legacy);
+      }
+    }
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  state.xpByClass = savedMap;
+  state.score = getCurrentClassXp();
+}
+
+function applyTheme(theme, save = true) {
+  const safeTheme = availableThemes.includes(theme) ? theme : defaultTheme;
+  document.documentElement.dataset.theme = safeTheme;
+  if (els.themeSelect) els.themeSelect.value = safeTheme;
+
+  if (save) {
+    try {
+      localStorage.setItem(themeStorageKey, safeTheme);
+    } catch (_) {
+      // Ignore storage issues and keep runtime-only behavior.
+    }
+  }
+}
+
+function initTheme() {
+  let saved = defaultTheme;
+  try {
+    const raw = localStorage.getItem(themeStorageKey);
+    if (raw) saved = raw;
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  applyTheme(saved, false);
+}
+
+function applyBrightness(percent, save = true) {
+  const safePercent = clampBrightness(percent);
+  const ratio = safePercent / 100;
+  document.documentElement.style.setProperty("--ui-brightness", String(ratio));
+
+  if (els.brightnessSlider) els.brightnessSlider.value = String(safePercent);
+  if (els.brightnessValue) els.brightnessValue.textContent = `${safePercent}%`;
+
+  if (save) {
+    try {
+      localStorage.setItem(brightnessStorageKey, String(safePercent));
+    } catch (_) {
+      // Ignore storage issues and keep runtime-only behavior.
+    }
+  }
+}
+
+function initBrightness() {
+  let saved = brightnessDefault;
+  try {
+    const raw = Number(localStorage.getItem(brightnessStorageKey));
+    if (Number.isFinite(raw)) saved = raw;
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  applyBrightness(saved, false);
+}
+
+function applyClassLevel(classLevel, save = true) {
+  const safeClassLevel = normalizeClassLevel(classLevel);
+  state.studentClass = safeClassLevel;
+  state.trophyClass = normalizeClassLevel(state.trophyClass);
+  state.score = getCurrentClassXp();
+  state.streak = getCurrentClassStreak();
+  if (els.classSelect) els.classSelect.value = safeClassLevel;
+  if (state.gameStarted && !state.finished) {
+    const classMaxLevel = maxAccessibleLevelForClass(safeClassLevel);
+    state.sessionMaxLevel = classMaxLevel;
+    if (state.startLevel > classMaxLevel) state.startLevel = classMaxLevel;
+    if (state.level > classMaxLevel) {
+      state.finished = true;
+      state.currentQuestion = null;
+      els.feedback.textContent = `Test stoppet: ${safeClassLevel} har adgang til level 1-${classMaxLevel}.`;
+      els.feedback.className = "feedback";
+    }
+  }
+  refreshLevelAccessUI();
+  renderTrophyRewardPanel();
+  renderStatus();
+  renderQuestion();
+
+  if (save) {
+    try {
+      localStorage.setItem(classStorageKey, safeClassLevel);
+    } catch (_) {
+      // Ignore storage issues and keep runtime-only behavior.
+    }
+  }
+}
+
+function initClassLevel() {
+  let saved = defaultClassLevel;
+  try {
+    const raw = localStorage.getItem(classStorageKey);
+    if (raw) saved = raw;
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  applyClassLevel(saved, false);
+}
+
+function applyMotionIntensity(percent, save = true) {
+  const safePercent = clampMotion(percent);
+  const ratio = safePercent / 100;
+  const scale = safePercent === 0 ? 0.01 : ratio;
+  const shapeOpacity = Math.min(0.65, 0.35 * ratio);
+  const beforeOpacity = Math.min(1, ratio);
+  const afterOpacity = Math.min(1, 0.78 * ratio);
+
+  document.documentElement.style.setProperty("--motion-scale", String(scale));
+  document.documentElement.style.setProperty("--shape-opacity", String(shapeOpacity));
+  document.documentElement.style.setProperty("--before-opacity", String(beforeOpacity));
+  document.documentElement.style.setProperty("--after-opacity", String(afterOpacity));
+
+  if (els.motionSlider) els.motionSlider.value = String(safePercent);
+  if (els.motionValue) els.motionValue.textContent = `${safePercent}%`;
+
+  if (save) {
+    try {
+      localStorage.setItem(motionStorageKey, String(safePercent));
+    } catch (_) {
+      // Ignore storage issues and keep runtime-only behavior.
+    }
+  }
+}
+
+function initMotionIntensity() {
+  let saved = motionDefault;
+  try {
+    const raw = Number(localStorage.getItem(motionStorageKey));
+    if (Number.isFinite(raw)) saved = raw;
+  } catch (_) {
+    // Ignore storage issues and keep default.
+  }
+  applyMotionIntensity(saved, false);
+}
+
+function selectedLevel() {
+  const raw = Number(els.modalLevelSelect?.value);
+  const maxLevel = maxAccessibleLevelForClass(state.studentClass);
+  if (Number.isInteger(raw) && raw >= 1 && raw <= maxLevel) return raw;
+  return maxLevel;
+}
+
+function maxAccessibleLevelForClass(classLevel) {
+  const year = classYear(classLevel);
+  if (year <= 2) return 1;
+  if (year === 3) return 2;
+  if (year <= 5) return 3;
+  if (year <= 7) return 4;
+  return 5;
+}
+
+function openStartModal() {
+  refreshLevelAccessUI();
+  if (els.startModal) els.startModal.classList.add("show");
+  els.answerForm.style.display = "none";
+  els.modalLevelSelect?.focus();
+}
+
+function closeStartModal() {
+  if (els.startModal) els.startModal.classList.remove("show");
+  if (!state.finished) els.answerForm.style.display = "grid";
+}
+
+function openSettingsModal() {
+  els.settingsModal?.classList.add("show");
+  els.settingsGearBtn?.classList.add("is-hidden");
+  els.trophyBtn?.classList.add("is-hidden");
+  els.boostTimerBadge?.classList.add("is-hidden-by-modal");
+  els.pauseTimerBadge?.classList.add("is-hidden-by-modal");
+  els.streakBadgeStrip?.classList.add("is-hidden");
+}
+
+function closeSettingsModal() {
+  els.settingsModal?.classList.remove("show");
+  els.settingsGearBtn?.classList.remove("is-hidden");
+  els.trophyBtn?.classList.remove("is-hidden");
+  els.boostTimerBadge?.classList.remove("is-hidden-by-modal");
+  els.pauseTimerBadge?.classList.remove("is-hidden-by-modal");
+  els.streakBadgeStrip?.classList.remove("is-hidden");
+  renderRewardTimerBadges();
+}
+
+function openTrophyModal() {
+  els.trophyModal?.classList.add("show");
+  els.settingsGearBtn?.classList.add("is-hidden");
+  els.trophyBtn?.classList.add("is-hidden");
+  els.boostTimerBadge?.classList.add("is-hidden-by-modal");
+  els.pauseTimerBadge?.classList.add("is-hidden-by-modal");
+  els.streakBadgeStrip?.classList.add("is-hidden");
+  state.trophyClass = normalizeClassLevel(state.trophyClass || state.studentClass);
+  renderTrophyRewardPanel();
+}
+
+function closeTrophyModal() {
+  els.trophyModal?.classList.remove("show");
+  els.settingsGearBtn?.classList.remove("is-hidden");
+  els.trophyBtn?.classList.remove("is-hidden");
+  els.boostTimerBadge?.classList.remove("is-hidden-by-modal");
+  els.pauseTimerBadge?.classList.remove("is-hidden-by-modal");
+  els.streakBadgeStrip?.classList.remove("is-hidden");
+  renderRewardTimerBadges();
+}
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(items) {
+  return items[randInt(0, items.length - 1)];
+}
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function simplifyFraction(n, d) {
+  const sign = d < 0 ? -1 : 1;
+  const g = gcd(n, d);
+  return { n: sign * (n / g), d: Math.abs(d / g) };
+}
+
+function fractionText(n, d) {
+  const f = simplifyFraction(n, d);
+  return `${f.n}/${f.d}`;
+}
+
+function toComma(num, digits = 2) {
+  const fixed = Number(num).toFixed(digits);
+  return fixed.replace(".", ",");
+}
+
+function formatDurationMs(ms) {
+  const safeMs = Math.max(0, Math.floor(Number(ms) || 0));
+  const totalSec = Math.floor(safeMs / 1000);
+  const min = Math.floor(totalSec / 60);
+  const sec = totalSec % 60;
+  return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+
+function renderRewardTimerBadges() {
+  if (!els.boostTimerBadge || !els.pauseTimerBadge) return;
+  const activeBoost = getActiveBoostForClass(state.studentClass);
+  if (!activeBoost) {
+    els.boostTimerBadge.textContent = "";
+    els.boostTimerBadge.classList.add("is-hidden");
+  } else {
+    const boostRemaining = Math.max(0, activeBoost.expiresAt - Date.now());
+    els.boostTimerBadge.textContent = `${activeBoost.multiplier}x\n${formatDurationMs(boostRemaining)}`;
+    els.boostTimerBadge.classList.remove("is-hidden");
+  }
+
+  const activePause = getActivePauseForClass(state.studentClass);
+  if (!activePause) {
+    els.pauseTimerBadge.textContent = "";
+    els.pauseTimerBadge.classList.add("is-hidden");
+  } else {
+    const pauseRemaining = Math.max(0, activePause.expiresAt - Date.now());
+    els.pauseTimerBadge.textContent = `Pause\n${formatDurationMs(pauseRemaining)}`;
+    els.pauseTimerBadge.classList.remove("is-hidden");
+  }
+}
+
+function startBoostTicker() {
+  if (boostTicker) clearInterval(boostTicker);
+  boostTicker = setInterval(() => {
+    renderRewardTimerBadges();
+    renderTrophyRewardPanel();
+  }, 1000);
+}
+
+function near(a, b, tolerance = 0.001) {
+  return Math.abs(a - b) <= tolerance;
+}
+
+function parseMathInput(raw) {
+  if (!raw) return NaN;
+  const text = raw.trim();
+
+  const mixed = text.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+  if (mixed) {
+    const whole = Number(mixed[1]);
+    const n = Number(mixed[2]);
+    const d = Number(mixed[3]);
+    if (d === 0) return NaN;
+    const sign = whole < 0 ? -1 : 1;
+    return whole + sign * (n / d);
+  }
+
+  const frac = text.match(/^(-?\d+)\/(\d+)$/);
+  if (frac) {
+    const n = Number(frac[1]);
+    const d = Number(frac[2]);
+    if (d === 0) return NaN;
+    return n / d;
+  }
+
+  const compact = text.replace(/\s+/g, "");
+  if (compact.endsWith("%")) {
+    const v = normalizeNumber(compact.slice(0, -1));
+    return Number.isFinite(v) ? v / 100 : NaN;
+  }
+
+  return normalizeNumber(compact);
+}
+
+function normalizeNumber(s) {
+  if (!s) return NaN;
+  let v = s;
+  if (v.includes(",") && v.includes(".")) {
+    v = v.replace(/\./g, "").replace(",", ".");
+  } else if (v.includes(",")) {
+    v = v.replace(/\./g, "").replace(",", ".");
+  }
+  const n = Number(v);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function baseQuestion(text, answer, solutionText, tolerance = 0.001) {
+  return { text, answer, solutionText, tolerance };
+}
+
+function level1Question(grade) {
+  grade = clampGrade(grade);
+  const year = classYear(state.studentClass);
+  if (year <= 1) {
+    const zeroGradeRanges = {
+      1: [0, 6],
+      2: [0, 10],
+      3: [0, 12],
+      4: [0, 15],
+      5: [0, 20]
+    };
+    const firstGradeRanges = {
+      1: [0, 12],
+      2: [0, 20],
+      3: [0, 30],
+      4: [0, 50],
+      5: [0, 80]
+    };
+    const ranges = year === 0 ? zeroGradeRanges : firstGradeRanges;
+    const [min, max] = ranges[grade] || ranges[2];
+    const isPlus = Math.random() < 0.55;
+
+    if (isPlus) {
+      const a = randInt(min, max);
+      const b = randInt(min, max);
+      const sumCap = year === 0 ? 20 : 100;
+      if (a + b <= sumCap) return baseQuestion(`${a} + ${b} = ?`, a + b, String(a + b));
+      const clippedB = Math.max(min, sumCap - a);
+      return baseQuestion(`${a} + ${clippedB} = ?`, a + clippedB, String(a + clippedB));
+    }
+
+    const a = randInt(min, max);
+    const b = randInt(min, a);
+    return baseQuestion(`${a} - ${b} = ?`, a - b, String(a - b));
+  }
+
+  if (grade === 1) {
+    const a = randInt(2, 20);
+    const b = randInt(1, 12);
+    const op = pick(["+", "-", "×", "÷"]);
+    if (op === "+") return baseQuestion(`${a} + ${b} = ?`, a + b, String(a + b));
+    if (op === "-") return baseQuestion(`${a} - ${b} = ?`, a - b, String(a - b));
+    if (op === "×") return baseQuestion(`${a} × ${b} = ?`, a * b, String(a * b));
+    const q = randInt(2, 12);
+    const prod = q * randInt(2, 12);
+    return baseQuestion(`${prod} ÷ ${q} = ?`, prod / q, String(prod / q));
+  }
+
+  if (grade === 2) {
+    const a = randInt(10, 90);
+    const b = randInt(5, 40);
+    if (Math.random() < 0.5) {
+      const c = randInt(2, 9);
+      const ans = a + b * c;
+      return baseQuestion(`${a} + ${b} × ${c} = ?`, ans, String(ans));
+    }
+    const c = randInt(2, 10);
+    const d = randInt(2, 9);
+    const ans = Math.floor((a + b) / d) * c;
+    const n = (ans / c) * d;
+    return baseQuestion(`(${n} ÷ ${d}) × ${c} = ?`, ans, String(ans));
+  }
+
+  if (grade === 3) {
+    const a = randInt(120, 480);
+    const b = randInt(12, 80);
+    const c = randInt(3, 9);
+    const d = randInt(12, 90);
+    const ans = Math.floor(a / c) + d - b;
+    const x = Math.floor(a / c) * c;
+    return baseQuestion(`(${x} ÷ ${c}) + ${d} - ${b} = ?`, ans, String(ans));
+  }
+
+  if (grade === 4) {
+    const a = randInt(900, 4500);
+    const b = randInt(18, 75);
+    const c = randInt(11, 48);
+    const d = randInt(6, 12);
+    const e = randInt(2, 9);
+    const ans = a - b * c + d * e;
+    return baseQuestion(`${a} - (${b} × ${c}) + (${d} × ${e}) = ?`, ans, String(ans));
+  }
+
+  const a = randInt(-25, 30);
+  const b = randInt(12, 45) / 2;
+  const c = randInt(11, 28);
+  const d = randInt(6, 18);
+  const e = randInt(7, 24);
+  const f = randInt(2, 8);
+  const ans = ((a + b * 2) * (c - d)) / f + e;
+  return baseQuestion(
+    `(( ${a} + ${toComma(b, 1)} × 2 ) × (${c} - ${d})) ÷ ${f} + ${e} = ?`,
+    ans,
+    toComma(ans, 2),
+    0.02
+  );
+}
+
+function level2Question(grade) {
+  grade = clampGrade(grade);
+  if (grade === 1) {
+    if (Math.random() < 0.5) {
+      const p = pick([4, 8, 12, 25, 35, 40, 60, 75]);
+      return baseQuestion(`${p}% = ? (skriv som decimaltal)`, p / 100, toComma(p / 100, 2), 0.0001);
+    }
+    const d = pick([0.04, 0.08, 0.12, 0.25, 0.4, 0.6, 0.75]);
+    return baseQuestion(`${toComma(d, 2)} = ?%`, d, `${toComma(d * 100, 2)}%`, 0.0001);
+  }
+
+  if (grade === 2) {
+    const d = pick([4, 5, 6, 8, 10, 12]);
+    const n1 = randInt(1, d - 1);
+    const n2 = randInt(1, d - n1);
+    const add = Math.random() < 0.5;
+    const n = add ? n1 + n2 : n1 - n2;
+    const text = `${n1}/${d} ${add ? "+" : "-"} ${n2}/${d} = ?`;
+    return baseQuestion(text, n / d, fractionText(n, d));
+  }
+
+  if (grade === 3) {
+    const mode = Math.random();
+    if (mode < 0.55) {
+      const d1 = pick([3, 4, 5, 6, 8]);
+      const d2 = pick([3, 4, 5, 6, 8]);
+      const n1 = randInt(1, d1 - 1);
+      const n2 = randInt(1, d2 - 1);
+      const c1 = randInt(1, 3);
+      const c2 = randInt(1, 3);
+      const val = c1 + n1 / d1 + (c2 + n2 / d2);
+      const text = `${c1} ${n1}/${d1} + ${c2} ${n2}/${d2} = ?`;
+      return baseQuestion(text, val, toComma(val, 3), 0.002);
+    }
+
+    const d1 = pick([6, 8, 9, 10, 12]);
+    const d2 = pick([4, 5, 6, 8, 10]);
+    const n1 = randInt(1, d1 - 1);
+    const n2 = randInt(1, d2 - 1);
+    if (Math.random() < 0.5) {
+      const n = n1 * n2;
+      const d = d1 * d2;
+      return baseQuestion(`${n1}/${d1} × ${n2}/${d2} = ?`, n / d, fractionText(n, d));
+    }
+    const n = n1 * d2;
+    const d = d1 * n2;
+    return baseQuestion(`${n1}/${d1} ÷ ${n2}/${d2} = ?`, n / d, fractionText(n, d));
+  }
+
+  if (grade === 4) {
+    const d1 = pick([8, 10, 12, 14, 15]);
+    const d2 = pick([9, 10, 12, 15, 18]);
+    const n1 = randInt(2, d1 - 2);
+    const n2 = randInt(2, d2 - 2);
+    if (Math.random() < 0.5) {
+      const common = d1 * d2;
+      const top = n1 * d2 + n2 * d1;
+      return baseQuestion(`${n1}/${d1} + ${n2}/${d2} = ?`, top / common, fractionText(top, common));
+    }
+    const top = n1 * d2;
+    const bot = d1 * n2;
+    return baseQuestion(`${n1}/${d1} ÷ ${n2}/${d2} = ?`, top / bot, fractionText(top, bot));
+  }
+
+  const a = simplifyFraction(randInt(2, 9), pick([6, 8, 10, 12]));
+  const b = simplifyFraction(randInt(2, 9), pick([5, 7, 9, 11]));
+  const c = simplifyFraction(randInt(2, 9), pick([4, 6, 8, 10]));
+  const top1 = a.n * b.d + b.n * a.d;
+  const bot1 = a.d * b.d;
+  const top = top1 * c.d;
+  const bot = bot1 * c.n;
+  const text = `(${a.n}/${a.d} + ${b.n}/${b.d}) ÷ (${c.n}/${c.d}) = ?`;
+  return baseQuestion(text, top / bot, fractionText(top, bot));
+}
+
+function level3Question(grade) {
+  grade = clampGrade(grade);
+  if (grade === 1) {
+    if (Math.random() < 0.5) {
+      const a = randInt(4, 18);
+      const b = randInt(4, 18);
+      const ans = 2 * (a + b);
+      return baseQuestion(`Omkreds af rektangel med sider ${a} og ${b}: ?`, ans, String(ans));
+    }
+    const a = randInt(4, 18);
+    const b = randInt(4, 18);
+    const c = randInt(4, 18);
+    const ans = a + b + c;
+    return baseQuestion(`Omkreds af trekant med sider ${a}, ${b}, ${c}: ?`, ans, String(ans));
+  }
+
+  if (grade === 2) {
+    const type = pick(["rektangel", "trekant", "parallelogram"]);
+    if (type === "rektangel") {
+      const l = randInt(5, 25);
+      const b = randInt(4, 20);
+      return baseQuestion(`Areal af rektangel: ${l} × ${b} = ?`, l * b, String(l * b));
+    }
+    if (type === "trekant") {
+      const g = randInt(6, 24);
+      const h = randInt(4, 20);
+      return baseQuestion(`Areal af trekant: 1/2 × ${g} × ${h} = ?`, (g * h) / 2, String((g * h) / 2));
+    }
+    const b = randInt(6, 22);
+    const h = randInt(5, 18);
+    return baseQuestion(`Areal af parallelogram: ${b} × ${h} = ?`, b * h, String(b * h));
+  }
+
+  if (grade === 3) {
+    if (Math.random() < 0.5) {
+      const l = randInt(4, 16);
+      const b = randInt(3, 12);
+      const h = randInt(3, 12);
+      const ans = l * b * h;
+      return baseQuestion(`Rumfang (formel: V = l × b × h). l=${l}, b=${b}, h=${h}. V = ?`, ans, String(ans));
+    }
+    const s = randInt(3, 12);
+    const ans = s ** 3;
+    return baseQuestion(`Rumfang af terning (formel: V = s^3). s=${s}. V = ?`, ans, String(ans));
+  }
+
+  if (grade === 4) {
+    if (Math.random() < 0.5) {
+      const r = randInt(2, 8);
+      const h = randInt(4, 18);
+      const ans = Math.PI * r * r * h;
+      return baseQuestion(`Rumfang af cylinder (formel: V = pi*r^2*h). r=${r}, h=${h}. V = ?`, ans, toComma(ans, 1), 0.2);
+    }
+    const g = randInt(12, 45);
+    const h = randInt(5, 20);
+    const ans = g * h;
+    return baseQuestion(`Rumfang af prisme (formel: V = G*h). G=${g}, h=${h}. V = ?`, ans, String(ans));
+  }
+
+  if (Math.random() < 0.5) {
+    const r = randInt(2, 8);
+    const h = randInt(5, 20);
+    const ans = (Math.PI * r * r * h) / 3;
+    return baseQuestion(`Rumfang af kegle (formel: V = 1/3*pi*r^2*h). r=${r}, h=${h}. V = ?`, ans, toComma(ans, 1), 0.2);
+  }
+  const r = randInt(2, 8);
+  const ans = (4 / 3) * Math.PI * r ** 3;
+  return baseQuestion(`Rumfang af kugle (formel: V = 4/3*pi*r^3). r=${r}. V = ?`, ans, toComma(ans, 1), 0.2);
+}
+
+function level4Question(grade) {
+  grade = clampGrade(grade);
+  if (grade === 1) {
+    const x = randInt(2, 15);
+    const b = randInt(2, 10);
+    if (Math.random() < 0.5) {
+      return baseQuestion(`x + ${b} = ${x + b}. Hvad er x?`, x, String(x));
+    }
+    return baseQuestion(`x - ${b} = ${x - b}. Hvad er x?`, x, String(x));
+  }
+
+  if (grade === 2) {
+    const x = randInt(3, 18);
+    const a = pick([2, 3, 4, 5]);
+    const b = randInt(3, 16);
+    if (Math.random() < 0.5) {
+      return baseQuestion(`${a}x + ${b} = ${a * x + b}. Hvad er x?`, x, String(x));
+    }
+    return baseQuestion(`x/${a} = ${x / a}. Hvad er x?`, x, String(x));
+  }
+
+  if (grade === 3) {
+    const x = randInt(4, 20);
+    const a = pick([3, 4, 5, 6]);
+    const b = randInt(5, 18);
+    const c = randInt(4, 16);
+    return baseQuestion(`${a}x + ${b} - ${c} = ${a * x + b - c}. Hvad er x?`, x, String(x));
+  }
+
+  if (grade === 4) {
+    const x = randInt(4, 25);
+    const a = pick([2, 3, 4, 5]);
+    const b = randInt(6, 20);
+    const c = pick([1, 2, 3]);
+    const d = randInt(8, 30);
+    return baseQuestion(`${a}x + ${b} = ${c}x + ${a * x + b - c * x}. Hvad er x?`, x, String(x));
+  }
+
+  const x = randInt(3, 18) / 2;
+  const a = pick([3, 4, 5]);
+  const b = randInt(2, 10);
+  const c = pick([2, 3, 4]);
+  const d = randInt(3, 12);
+  const left = a * (c * x - b) + d;
+  const right = c * (x + b) + (left - c * (x + b));
+  return baseQuestion(`${a}(${c}x - ${b}) + ${d} = ${c}(x + ${b}) + ${toComma(left - c * (x + b), 1)}. Hvad er x?`, x, toComma(x, 2), 0.02);
+}
+
+function level5Question(grade) {
+  grade = clampGrade(grade);
+  if (grade === 1) {
+    const k = randInt(500, 3000);
+    const r = pick([0.02, 0.03, 0.04, 0.05, 0.06]);
+    const t = pick([1, 2, 3]);
+    const ans = k * r * t;
+    return baseQuestion(`Simpel rente: R = K*r*t. K=${k}, r=${Math.round(r * 100)}%, t=${t}. Find R.`, ans, toComma(ans, 2), 0.02);
+  }
+
+  if (grade === 2) {
+    const k = randInt(800, 4000);
+    const r = pick([0.03, 0.04, 0.05]);
+    const t = pick([1, 2]);
+    const rente = k * r * t;
+    const ans = k + rente;
+    return baseQuestion(`Simpel rente: A = K + R. K=${k}, r=${Math.round(r * 100)}%, t=${t}. Find A.`, ans, toComma(ans, 2), 0.02);
+  }
+
+  if (grade === 3) {
+    const k = randInt(1000, 5000);
+    const r = pick([0.05, 0.08, 0.1]);
+    const t = pick([2, 3, 4]);
+    const ans = k * (1 + r) ** t;
+    return baseQuestion(`Sammensat rente: A = K*(1+r)^t. K=${k}, r=${Math.round(r * 100)}%, t=${t}. Find A.`, ans, toComma(ans, 2), 0.05);
+  }
+
+  if (grade === 4) {
+    const mode = pick(["K", "r", "t"]);
+    if (mode === "K") {
+      const k = randInt(1000, 5000);
+      const r = pick([0.04, 0.05, 0.08]);
+      const t = pick([2, 3, 4]);
+      const a = k * (1 + r) ** t;
+      return baseQuestion(`Find startkapital: K = A/(1+r)^t. A=${toComma(a, 2)}, r=${Math.round(r * 100)}%, t=${t}.`, k, toComma(k, 2), 0.05);
+    }
+    if (mode === "r") {
+      const k = randInt(1000, 4000);
+      const r = pick([0.05, 0.08, 0.1]);
+      const t = pick([2, 3]);
+      const a = k * (1 + r) ** t;
+      return baseQuestion(`Find renteprocent: r = (A/K)^(1/t)-1. K=${k}, A=${toComma(a, 2)}, t=${t}.`, r, `${Math.round(r * 100)}%`, 0.002);
+    }
+    const k = randInt(800, 3000);
+    const r = pick([0.05, 0.1]);
+    const t = pick([3, 4, 5]);
+    const a = k * (1 + r) ** t;
+    return baseQuestion(`Find tid: t = ln(A/K)/ln(1+r). K=${k}, r=${Math.round(r * 100)}%, A=${toComma(a, 2)}.`, t, String(t), 0.02);
+  }
+
+  const k = randInt(3000, 8000);
+  const r = pick([0.06, 0.07, 0.09]);
+  const t = pick([3, 4, 5]);
+  const a = k * (1 + r) ** t;
+  return baseQuestion(`Ekspert-rente: A = K*(1+r)^t. K=${k}, r=${Math.round(r * 100)}%, t=${t}. Find A (2 decimaler).`, a, toComma(a, 2), 0.08);
+}
+
+function classYear(classLevel) {
+  const match = String(classLevel).match(/^(\d+)/);
+  if (!match) return 8;
+  return Math.min(9, Number(match[1]));
+}
+
+function classProfile(classLevel) {
+  const year = classYear(classLevel);
+
+  if (year === 0) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 } };
+  }
+  if (year === 1) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 2, 2: 1, 3: 1, 4: 1, 5: 1 } };
+  }
+  if (year === 2) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 2, 2: 1, 3: 1, 4: 1, 5: 1 } };
+  }
+  if (year === 3) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 3, 2: 2, 3: 1, 4: 1, 5: 1 } };
+  }
+  if (year <= 5) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 3, 2: 3, 3: 2, 4: 1, 5: 1 } };
+  }
+  if (year <= 7) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 3, 2: 3, 3: 3, 4: 2, 5: 1 } };
+  }
+  if (year === 8) {
+    return { gradeBias: 0, maxGradeByLevel: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 2 } };
+  }
+  return { gradeBias: 0, maxGradeByLevel: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3 } };
+}
+
+function refreshLevelAccessUI() {
+  const maxLevel = maxAccessibleLevelForClass(state.studentClass);
+  if (!els.modalLevelSelect) return;
+
+  const options = Array.from(els.modalLevelSelect.options || []);
+  options.forEach((opt) => {
+    const level = Number(opt.value);
+    const baseLabel = opt.dataset.baseLabel || opt.textContent.replace(" (låst for dit klassetrin)", "");
+    opt.dataset.baseLabel = baseLabel;
+    const locked = Number.isFinite(level) && level > maxLevel;
+    opt.disabled = locked;
+    opt.textContent = locked ? `${baseLabel} (låst for dit klassetrin)` : baseLabel;
+  });
+
+  const currentSelected = Number(els.modalLevelSelect.value);
+  if (!Number.isInteger(currentSelected) || currentSelected > maxLevel) {
+    els.modalLevelSelect.value = String(maxLevel);
+  }
+}
+
+function adjustedGradeForClass(level, grade) {
+  const profile = classProfile(state.studentClass);
+  const bias = Number(profile.gradeBias) || 0;
+  let adjusted = clampGrade(grade + bias);
+  const maxForLevel = clampGrade(profile.maxGradeByLevel[level] || MAX_GRADE);
+  adjusted = Math.min(adjusted, maxForLevel);
+  return clampGrade(adjusted);
+}
+
+function generateQuestion(level, grade) {
+  const questionGrade = adjustedGradeForClass(level, grade);
+
+  if (level === 1) return level1Question(questionGrade);
+  if (level === 2) return level2Question(questionGrade);
+  if (level === 3) return level3Question(questionGrade);
+  if (level === 4) return level4Question(questionGrade);
+  return level5Question(questionGrade);
+}
+
+function createEmptyStats() {
+  const levels = {};
+  for (let level = 1; level <= 5; level += 1) {
+    levels[level] = { answered: 0, correct: 0, wrong: 0, xp: 0 };
+  }
+  return { answered: 0, correct: 0, wrong: 0, levels };
+}
+
+function xpTargetForRank(rankNumber) {
+  if (rankNumber <= 0) return 0;
+  return 50 * rankNumber * (rankNumber + 5);
+}
+
+function rankFromXp(xp) {
+  const safeXp = Math.max(0, Math.floor(Number(xp) || 0));
+  const firstRankTarget = xpTargetForRank(1); // 300 XP
+
+  if (safeXp < firstRankTarget) {
+    return { number: 0, label: "På vej til Rank 1", className: "rank-d", nextTarget: firstRankTarget };
+  }
+
+  let number = 1;
+  while (safeXp >= xpTargetForRank(number + 1)) {
+    number += 1;
+  }
+
+  const nextTarget = xpTargetForRank(number + 1);
+  let className = "rank-c";
+
+  if (number >= 10) className = "rank-s";
+  else if (number >= 7) className = "rank-a";
+  else if (number >= 4) className = "rank-b";
+
+  return { number, label: `Rank ${number}`, className, nextTarget };
+}
+
+function rewardForUnlockIndex(unlockIndex) {
+  const safeIndex = Math.max(1, Math.floor(Number(unlockIndex) || 1));
+  if (safeIndex % 2 === 1) {
+    const oddIndex = Math.floor((safeIndex - 1) / 2);
+    return xpRewardCycle[oddIndex % xpRewardCycle.length];
+  }
+  const evenIndex = Math.floor((safeIndex - 2) / 2);
+  return pauseRewardCycle[evenIndex % pauseRewardCycle.length];
+}
+
+function grantXpToClass(classLevel, gainedXp) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const safeGain = Math.max(0, Math.floor(Number(gainedXp) || 0));
+  const previousXp = Number(state.xpByClass?.[safeClass] || 0);
+  const nextXp = previousXp + safeGain;
+  state.xpByClass[safeClass] = nextXp;
+  if (safeClass === state.studentClass) {
+    state.score = nextXp;
+  }
+  saveXp();
+  maybeNotifyRewardReady(safeClass, previousXp, nextXp);
+  return { previousXp, nextXp, gainedXp: safeGain };
+}
+
+function classBadgeList(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  return normalizeBadgeList(state.streakBadgesByClass?.[safeClass]);
+}
+
+function unlockStreakBadgesForClass(classLevel, streakValue) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const safeStreak = Math.max(0, Math.floor(Number(streakValue) || 0));
+  const currentBadges = classBadgeList(safeClass);
+  const currentSet = new Set(currentBadges);
+  const unlockedNow = [];
+
+  streakBadgeThresholds.forEach((threshold) => {
+    if (safeStreak < threshold) return;
+    if (currentSet.has(threshold)) return;
+    currentSet.add(threshold);
+    unlockedNow.push(threshold);
+  });
+
+  if (unlockedNow.length > 0) {
+    state.streakBadgesByClass[safeClass] = Array.from(currentSet).sort((a, b) => a - b);
+    saveStreakBadges();
+  }
+
+  return unlockedNow;
+}
+
+function rewardProgressDataForClass(classLevel) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const xp = Number(state.xpByClass?.[safeClass] || 0);
+  const rank = rankFromXp(xp);
+  const currentRank = rank.number;
+  const nextRewardRank = Math.max(5, Math.floor(currentRank / 5) * 5 + 5);
+  const prevRewardRank = Math.max(0, nextRewardRank - 5);
+  const prevRewardTarget = prevRewardRank > 0 ? xpTargetForRank(prevRewardRank) : 0;
+  const nextRewardTarget = xpTargetForRank(nextRewardRank);
+  const span = Math.max(1, nextRewardTarget - prevRewardTarget);
+  const progress = Math.max(0, Math.min(100, ((xp - prevRewardTarget) / span) * 100));
+  const xpRemaining = Math.max(0, nextRewardTarget - xp);
+  const rewardsUnlocked = Math.floor(currentRank / 5);
+  const claimedRewards = Math.min(rewardsUnlocked, getClaimedRewardCount(safeClass));
+  const claimableRewards = Math.max(0, rewardsUnlocked - claimedRewards);
+  const nextClaimRewardIndex = claimedRewards + 1;
+  const nextClaimReward = claimableRewards > 0 ? rewardForUnlockIndex(nextClaimRewardIndex) : null;
+  const nextRewardIndex = rewardsUnlocked + 1;
+  const nextReward = rewardForUnlockIndex(nextRewardIndex);
+  const lastReward = claimedRewards > 0 ? rewardForUnlockIndex(claimedRewards) : null;
+  return {
+    classLevel: safeClass,
+    xp,
+    rank,
+    nextRewardRank,
+    prevRewardRank,
+    prevRewardTarget,
+    nextRewardTarget,
+    progress,
+    xpRemaining,
+    rewardsUnlocked,
+    claimedRewards,
+    claimableRewards,
+    nextClaimRewardIndex,
+    nextClaimReward,
+    nextRewardIndex,
+    nextReward,
+    lastReward,
+  };
+}
+
+function questionKey(level, question) {
+  const textKey = String(question?.text || "").trim().replace(/\s+/g, " ");
+  const answerKey = Number.isFinite(question?.answer) ? question.answer.toFixed(8) : String(question?.answer || "");
+  return `L${level}|${textKey}|${answerKey}`;
+}
+
+function summaryHtml() {
+  const stats = state.stats || createEmptyStats();
+  const answered = stats.answered;
+  const correct = stats.correct;
+  const wrong = stats.wrong;
+  const accuracy = answered > 0 ? (correct / answered) * 100 : 0;
+  const rank = rankFromXp(state.score);
+  const remainingXp = Math.max(0, rank.nextTarget - state.score);
+  const nextRankText = rank.number === 0 ? "Rank 1" : `Rank ${rank.number + 1}`;
+
+  const levelRows = [];
+  for (let level = state.startLevel; level <= state.sessionMaxLevel; level += 1) {
+    const s = stats.levels[level];
+    if (!s || s.answered === 0) continue;
+    levelRows.push(
+      `<li>Level ${level}: ${s.correct}/${s.answered} rigtige (${s.xp} XP)</li>`
+    );
+  }
+
+  const levelListHtml = levelRows.length > 0
+    ? `<ul class="summary-levels">${levelRows.join("")}</ul>`
+    : "";
+
+  return `
+    <div class="summary-head">
+      <h3 class="summary-title">Opsummering</h3>
+      <span class="rank-badge ${rank.className}">Rank ${rank.number}</span>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <p class="summary-label">XP</p>
+        <p class="summary-value">${state.score}</p>
+      </div>
+      <div class="summary-item">
+        <p class="summary-label">Træfsikkerhed</p>
+        <p class="summary-value">${accuracy.toFixed(0)}%</p>
+      </div>
+      <div class="summary-item">
+        <p class="summary-label">Rigtige svar</p>
+        <p class="summary-value">${correct}</p>
+      </div>
+      <div class="summary-item">
+        <p class="summary-label">Forkerte svar</p>
+        <p class="summary-value">${wrong}</p>
+      </div>
+      <div class="summary-item">
+        <p class="summary-label">Næste rank</p>
+        <p class="summary-value">${nextRankText} om ${remainingXp} XP</p>
+      </div>
+    </div>
+    ${levelListHtml}
+  `;
+}
+
+function rankProgressText() {
+  const startRank = Number.isFinite(state.testStartRank) ? state.testStartRank : rankFromXp(state.score).number;
+  const endRank = rankFromXp(state.score).number;
+  const gained = endRank - startRank;
+
+  if (gained > 1) return `Du rykkede ${gained} ranks op til Rank ${endRank}.`;
+  if (gained === 1) return `Du rykkede op til Rank ${endRank}.`;
+  if (endRank === 0) return "Du blev i samme rank (Rank 0).";
+  return `Du blev i samme rank (Rank ${endRank}).`;
+}
+
+function formatClassPill(value) {
+  const match = String(value).match(/^(\d+)/);
+  return match ? `Klasse ${match[1]}.` : `Klasse ${value}`;
+}
+
+function renderTrophyPanel() {
+  if (!els.trophyContent) return;
+  const rows = availableClassLevels.map((classLevel) => {
+    const classXp = Number(state.xpByClass?.[classLevel] || 0);
+    const rank = rankFromXp(classXp);
+    const rankText = rank.number === 0 ? "Rank 0" : `Rank ${rank.number}`;
+    const isActive = classLevel === state.studentClass;
+    return `
+      <article class="class-rank-row${isActive ? " is-active" : ""}">
+        <div class="class-rank-main">
+          <div class="class-rank-class">${classLevel}${isActive ? " • Aktiv" : ""}</div>
+          <div class="class-rank-xp">${classXp} XP</div>
+        </div>
+        <div class="class-rank-rank">${rankText}</div>
+      </article>
+    `;
+  });
+  els.trophyContent.innerHTML = rows.join("");
+}
+
+function renderTrophyRewardPanel() {
+  if (!els.trophyClassSelect) return;
+  const selectedClass = normalizeClassLevel(state.trophyClass || state.studentClass);
+  state.trophyClass = selectedClass;
+  els.trophyClassSelect.value = selectedClass;
+
+  const rewardData = rewardProgressDataForClass(selectedClass);
+  const rankText = rewardData.rank.number === 0 ? "Rank 0" : `Rank ${rewardData.rank.number}`;
+  const progressText = `${Math.round(rewardData.progress)}%`;
+
+  if (els.trophySelectedClass) els.trophySelectedClass.textContent = formatClassPill(selectedClass);
+  if (els.trophySelectedRank) els.trophySelectedRank.textContent = rankText;
+  if (els.trophySelectedXp) els.trophySelectedXp.textContent = `${rewardData.xp} XP`;
+  if (els.trophyProgressPct) els.trophyProgressPct.textContent = progressText;
+  if (els.trophyProgressFill) els.trophyProgressFill.style.width = progressText;
+  const progressTrack = els.trophyProgressFill?.parentElement;
+  if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(Math.round(rewardData.progress)));
+  if (els.trophyNextReward) {
+    if (rewardData.claimableRewards > 0 && rewardData.nextClaimReward) {
+      els.trophyNextReward.textContent = `Klar til claim #${rewardData.nextClaimRewardIndex}: ${rewardData.nextClaimReward.label}`;
+    } else {
+      const rewardLabel = rewardData.nextReward?.label || "Belønning";
+      els.trophyNextReward.textContent = `Næste belønning #${rewardData.nextRewardIndex}: ${rewardLabel}`;
+    }
+  }
+  if (els.trophyNextRewardMeta) {
+    const lastRewardText = rewardData.lastReward
+      ? `Seneste: ${rewardData.lastReward.label} • `
+      : "";
+    if (rewardData.claimableRewards > 0) {
+      els.trophyNextRewardMeta.textContent = `${lastRewardText}Låst op: ${rewardData.rewardsUnlocked} • Claimet: ${rewardData.claimedRewards} • Klar til claim: ${rewardData.claimableRewards}`;
+    } else {
+      els.trophyNextRewardMeta.textContent = `${lastRewardText}Låst op: ${rewardData.rewardsUnlocked} • Claimet: ${rewardData.claimedRewards} • Næste ved Rank ${rewardData.nextRewardRank} (${rewardData.nextRewardTarget} XP) • mangler ${rewardData.xpRemaining} XP`;
+    }
+  }
+  if (els.trophyClaimBtn) {
+    const hasClaim = rewardData.claimableRewards > 0;
+    els.trophyClaimBtn.disabled = !hasClaim;
+    els.trophyClaimBtn.textContent = hasClaim ? `Claim reward #${rewardData.nextClaimRewardIndex}` : "Ingen reward klar";
+  }
+  if (els.trophyClaimMeta) {
+    const activeBoost = getActiveBoostForClass(selectedClass);
+    const activePause = getActivePauseForClass(selectedClass);
+    const activeBoostText = activeBoost
+      ? ` • Aktiv: ${activeBoost.multiplier}x XP i ${formatDurationMs(activeBoost.expiresAt - Date.now())}`
+      : "";
+    const activePauseText = activePause
+      ? ` • Aktiv pause: ${formatDurationMs(activePause.expiresAt - Date.now())}`
+      : "";
+    if (rewardData.claimableRewards > 0 && rewardData.nextClaimReward) {
+      els.trophyClaimMeta.textContent = `Tryk claim for at få: ${rewardData.nextClaimReward.label}${activeBoostText}${activePauseText}`;
+    } else {
+      els.trophyClaimMeta.textContent = `Næste reward: ${rewardData.nextReward?.label || "Belønning"}${activeBoostText}${activePauseText}`;
+    }
+  }
+}
+
+function renderStreakBadges() {
+  if (!els.streakBadgeList) return;
+  const classLabel = formatClassPill(state.studentClass);
+  if (els.streakBadgeTitle) {
+    els.streakBadgeTitle.textContent = `Badges - ${classLabel}`;
+  }
+
+  const unlocked = new Set(classBadgeList(state.studentClass));
+  const unlockedThresholds = streakBadgeThresholds.filter((threshold) => unlocked.has(threshold));
+  if (unlockedThresholds.length === 0) {
+    els.streakBadgeList.innerHTML = "";
+    return;
+  }
+
+  const badges = unlockedThresholds.map((threshold) => {
+    const meta = streakBadgeMeta[threshold] || { label: "Badge", color: "#7f8ea6" };
+    const safeColor = typeof meta.color === "string" ? meta.color : "#7f8ea6";
+    return `
+      <div class="streak-badge-item unlocked">
+        <span class="badge-shield" style="--shield-color:${safeColor}" aria-hidden="true">🛡</span>
+        <div class="streak-badge-copy">
+          <strong>${meta.label}</strong>
+          <span>Kræver streak ${threshold}</span>
+        </div>
+      </div>
+    `;
+  });
+  els.streakBadgeList.innerHTML = badges.join("");
+}
+
+function renderStatus() {
+  const rank = rankFromXp(state.score);
+  const rankText = rank.number === 0 ? "Rank 0" : `Rank ${rank.number}`;
+  const classAccuracy = getCurrentClassAccuracyEntry();
+  const classAccuracyText = classAccuracy.answered > 0
+    ? `Rigtige svar: ${getCurrentClassAccuracyPercent()}%`
+    : "Rigtige svar: -";
+  if (!state.gameStarted) {
+    const pills = [
+      "Ikke startet",
+      "Vælg level i popup",
+      "Sværhed: G2 (Let+) ved start",
+      formatClassPill(state.studentClass),
+      classAccuracyText,
+      `XP: ${state.score} • ${rankText}`,
+      "Spørgsmål: 0/20",
+    ];
+    els.status.innerHTML = pills.map((txt) => `<div class="pill">${txt}</div>`).join("");
+    renderStreakBadges();
+    renderTrophyPanel();
+    renderTrophyRewardPanel();
+    renderRewardTimerBadges();
+    return;
+  }
+
+  const pills = [
+    `Level ${state.level}: ${levelNames[state.level]}`,
+    `Sværhed: G${state.grade} (${gradeNames[state.grade]})`,
+    formatClassPill(state.studentClass),
+    classAccuracyText,
+    `XP: ${state.score} • ${rankText}`,
+    `Streak: ${state.streak}`,
+    `Spørgsmål: ${Math.min(state.questionNumber + 1, 20)}/20`,
+  ];
+  els.status.innerHTML = pills.map((txt) => `<div class="pill">${txt}</div>`).join("");
+  renderStreakBadges();
+  renderTrophyPanel();
+  renderTrophyRewardPanel();
+  renderRewardTimerBadges();
+}
+
+function renderQuestion() {
+  if (!state.gameStarted) {
+    els.title.textContent = "Vælg level";
+    els.text.textContent = "Tryk på “Prøv igen” eller “Vælg level” for at starte.";
+    if (els.summary) {
+      els.summary.classList.remove("show");
+      els.summary.innerHTML = "";
+    }
+    els.answerForm.style.display = "none";
+    return;
+  }
+
+  if (state.finished) {
+    els.title.textContent = "Test færdig";
+    els.text.textContent = `Godt arbejde. ${rankProgressText()}`;
+    if (els.summary) {
+      els.summary.innerHTML = summaryHtml();
+      els.summary.classList.add("show");
+    }
+    els.answerForm.style.display = "none";
+    return;
+  }
+
+  if (!state.currentQuestion) {
+    state.currentQuestion = generateUniqueQuestion(state.level, state.grade);
+  }
+
+  if (els.summary) {
+    els.summary.classList.remove("show");
+    els.summary.innerHTML = "";
+  }
+  els.title.textContent = `Level ${state.level} - ${levelNames[state.level]}`;
+  els.text.textContent = state.currentQuestion.text;
+}
+
+function addHistory(line) {
+  state.history.unshift(line);
+  state.history = state.history.slice(0, 70);
+  if (els.history) {
+    els.history.innerHTML = state.history.map((item) => `<li>${item}</li>`).join("");
+  }
+}
+
+function showResultPopup(isCorrect, message) {
+  if (popupTimer) clearTimeout(popupTimer);
+  els.resultPopup.className = `result-popup ${isCorrect ? "ok" : "bad"} show`;
+  els.popupTitle.textContent = isCorrect ? "Korrekt svar" : "Ikke korrekt";
+  els.popupText.textContent = message;
+  popupTimer = setTimeout(() => {
+    els.resultPopup.classList.remove("show");
+  }, 1700);
+}
+
+function badgeShieldHtml(threshold) {
+  const safeThreshold = Math.max(0, Math.floor(Number(threshold) || 0));
+  const meta = streakBadgeMeta[safeThreshold] || { label: `Streak ${safeThreshold}`, color: "#7f8ea6" };
+  const safeColor = typeof meta.color === "string" ? meta.color : "#7f8ea6";
+  return `
+    <article class="badge-popup-item">
+      <div class="badge-popup-shield" style="--shield-color:${safeColor}">
+        <span>${safeThreshold}</span>
+      </div>
+      <div class="badge-popup-copy">
+        <strong>${meta.label}</strong>
+        <span>Streak ${safeThreshold}</span>
+      </div>
+    </article>
+  `;
+}
+
+function showBadgeUnlockPopup(unlockedThresholds) {
+  if (!els.badgePopup || !els.badgePopupList) return;
+  const thresholds = Array.isArray(unlockedThresholds) ? unlockedThresholds : [];
+  if (thresholds.length === 0) return;
+
+  if (badgePopupTimer) clearTimeout(badgePopupTimer);
+
+  const classLabel = formatClassPill(state.studentClass);
+  if (els.badgePopupTitle) {
+    els.badgePopupTitle.textContent = `Nyt badge - ${classLabel}`;
+  }
+  els.badgePopupList.innerHTML = thresholds.map((threshold) => badgeShieldHtml(threshold)).join("");
+  els.badgePopup.classList.add("show");
+
+  badgePopupTimer = setTimeout(() => {
+    els.badgePopup?.classList.remove("show");
+  }, 2800);
+}
+
+function maybeNotifyRewardReady(classLevel, oldXp, newXp) {
+  const safeClass = normalizeClassLevel(classLevel);
+  const oldUnlocked = Math.floor(rankFromXp(oldXp).number / 5);
+  const newUnlocked = Math.floor(rankFromXp(newXp).number / 5);
+  if (newUnlocked <= oldUnlocked) return;
+
+  const claimed = getClaimedRewardCount(safeClass);
+  const notified = getNotifiedRewardCount(safeClass);
+  if (newUnlocked <= Math.max(claimed, notified)) return;
+
+  state.rewardNotifiedByClass[safeClass] = newUnlocked;
+  saveRewardNotified();
+  showResultPopup(true, "Ny reward klar i pokalen. Gå ind og claim den.");
+}
+
+function claimRewardForSelectedClass() {
+  const selectedClass = normalizeClassLevel(state.trophyClass || state.studentClass);
+  const rewardData = rewardProgressDataForClass(selectedClass);
+  if (rewardData.claimableRewards <= 0 || !rewardData.nextClaimReward) {
+    if (els.trophyClaimMeta) els.trophyClaimMeta.textContent = "Ingen reward klar endnu.";
+    return;
+  }
+
+  const nextClaimCount = rewardData.claimedRewards + 1;
+  state.rewardClaimsByClass[selectedClass] = nextClaimCount;
+  if (getNotifiedRewardCount(selectedClass) < nextClaimCount) {
+    state.rewardNotifiedByClass[selectedClass] = nextClaimCount;
+    saveRewardNotified();
+  }
+  saveRewardClaims();
+
+  const classLabel = formatClassPill(selectedClass);
+  const claimedReward = rewardData.nextClaimReward;
+  const rewardLabel = claimedReward.label;
+  let popupMessage = `Reward claimet: ${rewardLabel}`;
+
+  if (claimedReward.type === "xp") {
+    const durationMs = Math.max(1, Number(claimedReward.durationMin) || 0) * 60 * 1000;
+    const multiplier = Math.max(2, Number(claimedReward.multiplier) || 2);
+    state.rewardBoostsByClass[selectedClass] = {
+      multiplier,
+      expiresAt: Date.now() + durationMs,
+      label: rewardLabel,
+    };
+    saveRewardBoosts();
+    popupMessage = `Boost aktiv: ${rewardLabel}`;
+  } else if (claimedReward.type === "pause") {
+    const durationMatch = String(rewardLabel).match(/(\d+)\s*min/iu);
+    const durationMin = Math.max(1, Number(durationMatch?.[1]) || 10);
+    const durationMs = durationMin * 60 * 1000;
+    state.rewardPausesByClass[selectedClass] = {
+      expiresAt: Date.now() + durationMs,
+      label: rewardLabel,
+    };
+    saveRewardPauses();
+    popupMessage = `Pause aktiv: ${rewardLabel}`;
+  }
+
+  showResultPopup(true, popupMessage);
+  addHistory(`${classLabel}: Reward claimet (#${nextClaimCount}) - ${rewardLabel}.`);
+  renderRewardTimerBadges();
+  renderTrophyRewardPanel();
+}
+
+function redeemTrophyCode(ev) {
+  ev.preventDefault();
+  if (!els.trophyCodeInput) return;
+  const typedCode = String(els.trophyCodeInput.value || "").trim();
+  const normalizedCode = typedCode.toLowerCase();
+  const selectedClass = normalizeClassLevel(state.trophyClass || state.studentClass);
+
+  if (!typedCode) {
+    if (els.trophyCodeMeta) els.trophyCodeMeta.textContent = "Skriv en kode først.";
+    return;
+  }
+
+  if (normalizedCode === "fjern") {
+    state.rewardBoostsByClass = {};
+    state.rewardPausesByClass = {};
+    saveRewardBoosts();
+    saveRewardPauses();
+    renderRewardTimerBadges();
+    renderTrophyRewardPanel();
+    if (els.trophyCodeMeta) els.trophyCodeMeta.textContent = "Alle aktive reward-effekter og timere er fjernet.";
+    els.trophyCodeInput.value = "";
+    addHistory("Alle aktive reward-effekter og timere blev fjernet via kode.");
+    showResultPopup(true, "Alle reward-effekter og timere er fjernet.");
+    return;
+  }
+
+  if (normalizedCode !== "frugt") {
+    if (els.trophyCodeMeta) els.trophyCodeMeta.textContent = "Ugyldig kode.";
+    showResultPopup(false, "Ugyldig kode.");
+    return;
+  }
+
+  const currentXp = Number(state.xpByClass?.[selectedClass] || 0);
+  const currentRank = rankFromXp(currentXp).number;
+  const nextRankTarget = xpTargetForRank(currentRank + 1);
+  const xpNeeded = Math.max(1, nextRankTarget - currentXp);
+  const grant = grantXpToClass(selectedClass, xpNeeded);
+  const afterRank = rankFromXp(grant.nextXp).number;
+  const classLabel = formatClassPill(selectedClass);
+
+  if (els.trophyCodeMeta) {
+    els.trophyCodeMeta.textContent = `Kode indløst: +${grant.gainedXp} XP (${classLabel}).`;
+  }
+  els.trophyCodeInput.value = "";
+
+  addHistory(`${classLabel}: Kode "Frugt" indløst (+${grant.gainedXp} XP, Rank ${currentRank} -> ${afterRank}).`);
+  showResultPopup(true, `${classLabel}: +${grant.gainedXp} XP via kode.`);
+  renderTrophyPanel();
+  renderTrophyRewardPanel();
+  renderStatus();
+}
+
+function updateGradeOnResult(correct) {
+  if (correct) {
+    setCurrentClassStreak(state.streak + 1);
+    if (state.streak % 2 === 0 && state.grade < MAX_GRADE) state.grade += 1;
+    return;
+  }
+
+  setCurrentClassStreak(0);
+  if (state.grade > 1) state.grade -= 1;
+}
+
+function nextQuestionOrLevel() {
+  state.questionNumber += 1;
+  if (state.questionNumber >= 20) {
+    if (state.level >= state.sessionMaxLevel) {
+      state.finished = true;
+      return;
+    }
+    state.level += 1;
+    state.questionNumber = 0;
+    state.grade = 2;
+    addHistory(`Nyt level: Level ${state.level} (${levelNames[state.level]}). Sværhed nulstillet til G2.`);
+  }
+}
+
+function generateUniqueQuestion(level, grade) {
+  let fallback = generateQuestion(level, grade);
+  for (let tries = 0; tries < 320; tries += 1) {
+    const q = tries === 0 ? fallback : generateQuestion(level, grade);
+    const key = questionKey(level, q);
+    if (!state.usedQuestionKeys.has(key)) {
+      state.usedQuestionKeys.add(key);
+      return q;
+    }
+    fallback = q;
+  }
+
+  // Emergency fallback if generator pool is exhausted for a very narrow class/level setup.
+  const nonce = Math.floor(Math.random() * 1000000);
+  const fallbackKey = `${questionKey(level, fallback)}|v${nonce}`;
+  state.usedQuestionKeys.add(fallbackKey);
+  return { ...fallback, text: `${fallback.text}  (${nonce})` };
+}
+
+function submitAnswer(ev) {
+  ev.preventDefault();
+  if (state.finished || !state.currentQuestion) return;
+
+  const parsed = parseMathInput(els.answerInput.value);
+  if (!Number.isFinite(parsed)) {
+    els.feedback.textContent = "Skriv et gyldigt tal, brøk (fx 3/4) eller procent (fx 25%).";
+    els.feedback.className = "feedback bad";
+    return;
+  }
+
+  const wasCorrect = near(parsed, state.currentQuestion.answer, state.currentQuestion.tolerance);
+  const oldGrade = state.grade;
+  const askedLevel = state.level;
+  let gainedXp = 0;
+  recordClassAnswer(wasCorrect);
+
+  if (wasCorrect) {
+    const baseXp = xpByGrade[state.grade];
+    const multiplier = getCurrentClassXpMultiplier();
+    const xp = Math.max(1, Math.floor(baseXp * multiplier));
+    gainedXp = xp;
+    const previousXp = state.score;
+    setCurrentClassXp(previousXp + xp);
+    saveXp();
+    maybeNotifyRewardReady(state.studentClass, previousXp, state.score);
+    els.feedback.textContent = multiplier > 1
+      ? `Korrekt. +${xp} XP (${multiplier}x boost).`
+      : `Korrekt. +${xp} XP.`;
+    els.feedback.className = "feedback ok";
+    addHistory(`Q${state.questionNumber + 1} L${state.level} G${oldGrade}: ✅ (+${xp} XP${multiplier > 1 ? `, ${multiplier}x` : ""})`);
+
+    if (state.stats) {
+      state.stats.answered += 1;
+      state.stats.correct += 1;
+      state.stats.levels[askedLevel].answered += 1;
+      state.stats.levels[askedLevel].correct += 1;
+      state.stats.levels[askedLevel].xp += xp;
+    }
+  } else {
+    els.feedback.textContent = `Ikke korrekt. Rigtigt svar: ${state.currentQuestion.solutionText}`;
+    els.feedback.className = "feedback bad";
+    showResultPopup(false, `Rigtigt svar: ${state.currentQuestion.solutionText}`);
+    addHistory(`Q${state.questionNumber + 1} L${state.level} G${oldGrade}: ❌ (rigtigt: ${state.currentQuestion.solutionText})`);
+
+    if (state.stats) {
+      state.stats.answered += 1;
+      state.stats.wrong += 1;
+      state.stats.levels[askedLevel].answered += 1;
+      state.stats.levels[askedLevel].wrong += 1;
+    }
+  }
+
+  updateGradeOnResult(wasCorrect);
+  if (wasCorrect) {
+    const unlockedBadges = unlockStreakBadgesForClass(state.studentClass, state.streak);
+    let popupMessage = `+${gainedXp} XP`;
+    const multiplier = getCurrentClassXpMultiplier();
+    if (multiplier > 1) popupMessage = `${popupMessage} (${multiplier}x boost)`;
+    if (unlockedBadges.length > 0) {
+      const labels = unlockedBadges
+        .map((threshold) => `${(streakBadgeMeta[threshold] || { label: `Streak ${threshold}` }).label}`)
+        .join(", ");
+      showBadgeUnlockPopup(unlockedBadges);
+      addHistory(`${formatClassPill(state.studentClass)}: Badge låst op - ${labels}.`);
+    }
+    showResultPopup(true, popupMessage);
+  }
+  nextQuestionOrLevel();
+  if (state.finished) {
+    const progressText = rankProgressText();
+    addHistory(`Test færdig: ${progressText} (${state.score} XP).`);
+    showResultPopup(true, progressText);
+  }
+  state.currentQuestion = state.finished ? null : generateUniqueQuestion(state.level, state.grade);
+  els.answerInput.value = "";
+  renderStatus();
+  renderQuestion();
+}
+
+function newGame(startLevel = selectedLevel()) {
+  const maxLevel = maxAccessibleLevelForClass(state.studentClass);
+  const safeStartLevel = Math.max(1, Math.min(maxLevel, startLevel));
+
+  state.sessionMaxLevel = maxLevel;
+  state.level = safeStartLevel;
+  state.startLevel = safeStartLevel;
+  state.testStartRank = rankFromXp(state.score).number;
+  state.questionNumber = 0;
+  state.grade = clampGrade(2);
+  state.streak = getCurrentClassStreak();
+  state.usedQuestionKeys = new Set();
+  state.currentQuestion = generateUniqueQuestion(safeStartLevel, 2);
+  state.history = [];
+  state.stats = createEmptyStats();
+  state.finished = false;
+  state.gameStarted = true;
+
+  els.feedback.textContent = "";
+  els.feedback.className = "feedback";
+  closeStartModal();
+  renderStatus();
+  renderQuestion();
+  els.answerInput.focus();
+}
+
+els.answerForm.addEventListener("submit", submitAnswer);
+els.newGameBtn.addEventListener("click", openStartModal);
+els.pickLevelBtn.addEventListener("click", openStartModal);
+els.startLevelBtn.addEventListener("click", () => {
+  newGame(selectedLevel());
+});
+els.motionSlider?.addEventListener("input", (ev) => {
+  const next = Number(ev.target.value);
+  if (!Number.isFinite(next)) return;
+  applyMotionIntensity(next);
+});
+els.settingsGearBtn?.addEventListener("click", openSettingsModal);
+els.settingsCloseBtn?.addEventListener("click", closeSettingsModal);
+els.settingsModal?.addEventListener("click", (ev) => {
+  if (ev.target === els.settingsModal) closeSettingsModal();
+});
+els.trophyBtn?.addEventListener("click", openTrophyModal);
+els.trophyCloseBtn?.addEventListener("click", closeTrophyModal);
+els.trophyModal?.addEventListener("click", (ev) => {
+  if (ev.target === els.trophyModal) closeTrophyModal();
+});
+els.trophyClassSelect?.addEventListener("change", (ev) => {
+  state.trophyClass = normalizeClassLevel(ev.target.value);
+  renderTrophyRewardPanel();
+});
+els.trophyCodeForm?.addEventListener("submit", redeemTrophyCode);
+els.trophyClaimBtn?.addEventListener("click", claimRewardForSelectedClass);
+els.themeSelect?.addEventListener("change", (ev) => {
+  applyTheme(ev.target.value);
+});
+els.brightnessSlider?.addEventListener("input", (ev) => {
+  const next = Number(ev.target.value);
+  if (!Number.isFinite(next)) return;
+  applyBrightness(next);
+});
+els.classSelect?.addEventListener("change", (ev) => {
+  applyClassLevel(ev.target.value);
+});
+
+openStartModal();
+initTheme();
+initBrightness();
+initMotionIntensity();
+initXp();
+initAccuracy();
+initStreak();
+initStreakBadges();
+initRewardClaims();
+initRewardNotified();
+initRewardBoosts();
+initRewardPauses();
+initClassLevel();
+startBoostTicker();
+renderTrophyPanel();
+renderTrophyRewardPanel();
+renderStatus();
+renderQuestion();
+
+</script>
+</body>
+</html>

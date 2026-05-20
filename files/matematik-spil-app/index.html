@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematikspil</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-cells" aria-hidden="true"></div>
+  <button id="trophy-btn" class="trophy-btn" type="button" aria-label="Åbn pokal">
+    <svg class="trophy-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1c0 2.92-1.76 5.2-4.35 5.85A6.01 6.01 0 0 1 13 15.92V18h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.08a6.01 6.01 0 0 1-3.65-4.07C4.76 11.2 3 8.92 3 6a1 1 0 0 1 1-1h2V4Zm12 3v1.7c1.34-.47 2.33-1.54 2.75-3.2H18V7ZM6 7V5.5H3.25C3.67 7.16 4.66 8.23 6 8.7V7Z"/>
+    </svg>
+  </button>
+  <button id="settings-gear-btn" class="settings-gear" type="button" aria-label="Åbn indstillinger">⚙</button>
+  <div id="xp-boost-timer" class="boost-timer is-hidden" aria-live="polite"></div>
+  <div id="pause-reward-timer" class="boost-timer pause-timer is-hidden" aria-live="polite"></div>
+  <section id="trophy-modal" class="trophy-modal" role="dialog" aria-modal="true" aria-labelledby="trophy-title">
+    <div class="trophy-page">
+      <div class="trophy-head">
+        <h2 id="trophy-title">Pokalside</h2>
+        <button id="trophy-close-btn" class="ghost" type="button">Luk</button>
+      </div>
+      <div class="trophy-shell">
+        <label for="trophy-class-select" class="slider-label">Klassetrin</label>
+        <select id="trophy-class-select" class="level-select" aria-label="Vælg klassetrin til pokalside">
+          <option value="0. klasse">0. klasse</option>
+          <option value="1. klasse">1. klasse</option>
+          <option value="2. klasse">2. klasse</option>
+          <option value="3. klasse">3. klasse</option>
+          <option value="4. klasse">4. klasse</option>
+          <option value="5. klasse">5. klasse</option>
+          <option value="6. klasse">6. klasse</option>
+          <option value="7. klasse">7. klasse</option>
+          <option value="8. klasse" selected>8. klasse</option>
+          <option value="9. klasse">9. klasse</option>
+        </select>
+
+        <section class="code-card" aria-live="polite">
+          <h3>Koder</h3>
+          <form id="trophy-code-form" class="code-form" autocomplete="off">
+            <input
+              id="trophy-code-input"
+              class="code-input"
+              type="text"
+              placeholder="Skriv kode her"
+              aria-label="Skriv kode"
+            />
+            <button id="trophy-code-btn" class="ghost" type="submit">Indløs</button>
+          </form>
+          <p id="trophy-code-meta" class="reward-meta">Skriv en kode for at få bonus.</p>
+        </section>
+
+        <div class="trophy-stats">
+          <p id="trophy-selected-class" class="trophy-selected-class">Klasse 8.</p>
+          <p id="trophy-selected-rank" class="trophy-selected-rank">Rank 0</p>
+          <p id="trophy-selected-xp" class="trophy-selected-xp">0 XP</p>
+        </div>
+
+        <section class="reward-card" aria-live="polite">
+          <div class="reward-card-head">
+            <h3>Næste belønning</h3>
+            <span id="trophy-progress-pct" class="reward-pct">0%</span>
+          </div>
+          <div class="xp-track" role="progressbar" aria-label="XP fremgang til næste belønning" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="trophy-progress-fill" class="xp-fill"></div>
+          </div>
+          <p id="trophy-next-reward" class="reward-next">Næste belønning #1: 10 minutter 2x XP</p>
+          <p id="trophy-next-reward-meta" class="reward-meta">Låst op: 0 • Næste ved Rank 5 om 1800 XP.</p>
+          <button id="trophy-claim-btn" class="claim-btn" type="button" disabled>Ingen reward klar</button>
+          <p id="trophy-claim-meta" class="reward-meta">Ingen reward klar endnu.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="settings-modal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-panel">
+      <div class="settings-head">
+        <h2 id="settings-title">Indstillinger</h2>
+        <button id="settings-close-btn" class="ghost" type="button">Luk</button>
+      </div>
+
+      <label for="theme-select" class="slider-label">
+        Farvetema
+      </label>
+      <select id="theme-select" class="level-select" aria-label="Vælg farvetema">
+        <option value="duo">Spilgrøn</option>
+        <option value="sunset">Solnedgang</option>
+        <option value="ocean">Havblå</option>
+        <option value="graphite">Grafit</option>
+        <option value="berry">Bærmix</option>
+        <option value="citrus">Citrus</option>
+        <option value="midnight">Midnat</option>
+        <option value="sand">Sand</option>
+        <option value="aurora">Aurora</option>
+        <option value="coral">Koral</option>
+        <option value="forest">Skov</option>
+        <option value="violet">Violet</option>
+        <option value="ice">Isblå</option>
+      </select>
+
+      <label for="brightness-slider" class="slider-label">
+        Lysstyrke: <span id="brightness-value">100%</span>
+      </label>
+      <input
+        id="brightness-slider"
+        class="motion-slider"
+        type="range"
+        min="75"
+        max="125"
+        step="5"
+        value="100"
+        aria-label="Juster lysstyrke"
+      />
+
+      <label for="motion-slider" class="slider-label">
+        Baggrundsbevægelse: <span id="motion-value">100%</span>
+      </label>
+      <input
+        id="motion-slider"
+        class="motion-slider"
+        type="range"
+        min="0"
+        max="160"
+        step="5"
+        value="100"
+        aria-label="Juster baggrundsbevægelse"
+      />
+
+      <label for="class-select" class="slider-label">
+        Klassetrin
+      </label>
+      <select id="class-select" class="level-select" aria-label="Vælg klassetrin">
+        <option value="0. klasse">0. klasse</option>
+        <option value="1. klasse">1. klasse</option>
+        <option value="2. klasse">2. klasse</option>
+        <option value="3. klasse">3. klasse</option>
+        <option value="4. klasse">4. klasse</option>
+        <option value="5. klasse">5. klasse</option>
+        <option value="6. klasse">6. klasse</option>
+        <option value="7. klasse">7. klasse</option>
+        <option value="8. klasse" selected>8. klasse</option>
+        <option value="9. klasse">9. klasse</option>
+      </select>
+
+      <p class="slider-help">Klassetrin påvirker sværheden efter skoletrin: lavere klasser får lettere opgaver, højere klasser får sværere opgaver. Indstillinger gemmes automatisk.</p>
+    </div>
+  </section>
+  <section id="start-modal" class="start-modal show" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <h2 id="start-title">Vælg level før vi starter</h2>
+      <p class="start-help">Du starter altid på <strong>Let+ (G2)</strong>, og sværheden tilpasser sig undervejs.</p>
+      <label class="modal-label" for="modal-level-select">Level</label>
+      <select id="modal-level-select" class="level-select" aria-label="Vælg startlevel">
+        <option value="1">Level 1: Regnearter</option>
+        <option value="2">Level 2: Brøkregning</option>
+        <option value="3">Level 3: Figurer</option>
+        <option value="4">Level 4: Algebra</option>
+        <option value="5">Level 5: Renter</option>
+      </select>
+      <div class="modal-actions">
+        <button id="start-level-btn" type="button">Start level</button>
+      </div>
+    </div>
+  </section>
+  <aside id="result-popup" class="result-popup" aria-live="polite" aria-atomic="true">
+    <p id="popup-title" class="result-popup-title"></p>
+    <p id="popup-text" class="result-popup-text"></p>
+  </aside>
+  <aside id="badge-popup" class="badge-popup" aria-live="polite" aria-atomic="true">
+    <p id="badge-popup-title" class="badge-popup-title">Nyt badge</p>
+    <div id="badge-popup-list" class="badge-popup-list"></div>
+  </aside>
+  <main class="app">
+    <header class="top">
+      <h1 class="brand">
+        <img class="brand-logo" src="../fruity.jpg" alt="Fruity logo" />
+        <span>Matematikspil</span>
+      </h1>
+    </header>
+
+    <section class="status" id="status"></section>
+
+    <section class="card" id="game-card">
+      <h2 id="question-title">Klar?</h2>
+      <p id="question-text">Tryk på “Prøv igen” for at starte.</p>
+
+      <form id="answer-form" autocomplete="off">
+        <label for="answer-input">Dit svar</label>
+        <input id="answer-input" type="text" placeholder="Skriv svar her" />
+        <button type="submit">Svar</button>
+      </form>
+
+      <div class="actions">
+        <button id="pick-level-btn" class="ghost" type="button">Vælg level</button>
+        <button id="new-game-btn" class="ghost" type="button">Prøv igen</button>
+      </div>
+
+      <p class="feedback" id="feedback"></p>
+      <section id="test-summary" class="summary-card" aria-live="polite"></section>
+    </section>
+
+    <section class="card rank-board-card">
+      <div class="rank-board-head">
+        <h2>Rank pr. klasse</h2>
+        <p>Din XP og rank i hvert klassetrin.</p>
+      </div>
+      <div id="trophy-content" class="class-rank-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
