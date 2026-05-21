@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LærerPlan MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="Fruity logo">
+        <p class="eyebrow">LærerPlan MVP</p>
+      </div>
+      <h1>Byg en ugeplan på få minutter</h1>
+      <p>Udfyld felterne og få en klar plan med læringsmål, varierede lektioner, evaluering og forældrebrev.</p>
+    </header>
+    <div id="toast-container" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="planner-shell">
+      <section class="panel">
+        <form id="planner-form">
+        <div class="grid two">
+          <label>
+            Fag
+            <select name="subject" required>
+              <option value="Dansk">Dansk</option>
+              <option value="Matematik">Matematik</option>
+              <option value="Engelsk">Engelsk</option>
+              <option value="Madkundskab">Madkundskab</option>
+              <option value="Natur/Teknologi">Natur/Teknologi</option>
+              <option value="Historie">Historie</option>
+            </select>
+          </label>
+          <label>
+            Klassetrin
+            <input name="grade" type="text" required placeholder="fx 6. klasse">
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Emne
+            <input name="topic" type="text" required placeholder="fx Brøker i hverdagen">
+          </label>
+          <label>
+            Ugestart
+            <input name="weekStart" type="date" required>
+          </label>
+        </div>
+
+        <div class="grid three">
+          <label>
+            Lektioner i ugen
+            <input name="lessons" type="number" min="1" max="20" value="5" required>
+          </label>
+          <label>
+            Minutter pr. lektion
+            <input name="lessonMinutes" type="number" min="20" max="120" value="45" required>
+          </label>
+          <label>
+            Fokus
+            <input name="focus" type="text" placeholder="fx problemløsning og samarbejde">
+          </label>
+        </div>
+
+        <fieldset class="lesson-slots-group">
+          <legend>Lektionstidspunkter</legend>
+          <p class="hint">Vælg dag og starttid for hver lektion. Sluttiden beregnes automatisk ud fra minutter pr. lektion.</p>
+          <div class="merge-break-controls">
+            <label class="inline-check">
+              <input name="allowMergedBreaks" type="checkbox">
+              Tillad kort pause når lektioner slås sammen
+            </label>
+            <div id="merge-break-panel" class="merge-break-panel" hidden>
+              <label>
+                Pause mellem sammenslåede lektioner (min)
+                <input name="mergeBreakMinutes" type="number" min="0" max="30" value="5">
+              </label>
+              <p class="hint">Pausen lægges altid i midten af blokken og tager lidt tid fra begge lektioner. God idé ved tunge lektioner, fx test.</p>
+            </div>
+            <label class="inline-check">
+              <input name="enableRecess" type="checkbox">
+              Aktivér frikvarter mellem lektioner
+            </label>
+            <div id="recess-panel" class="merge-break-panel" hidden>
+              <p class="hint">Slå først frikvarter til, og tilføj derefter hvert frikvarter med <strong>+</strong> (starttid + varighed). Frikvartererne gælder automatisk hele ugen.</p>
+              <div class="recess-toolbar">
+                <button type="button" id="add-recess-break" class="secondary-action">+ Tilføj frikvarter</button>
+                <label class="inline-check">
+                  <input name="fixedRecesses" type="checkbox">
+                  Gør frikvarter faste (altid aktive)
+                </label>
+              </div>
+              <div id="recess-slots" class="recess-slots" aria-live="polite"></div>
+              <input name="recessCount" type="hidden" value="0">
+              <label class="inline-check">
+                <input name="mergeAcrossRecess" type="checkbox">
+                Slå lektioner sammen på tværs af frikvarter
+              </label>
+              <p class="hint">Hvis to lektioner ligger på hver sin side af et frikvarter, kan du vælge at slå dem sammen til én blok.</p>
+            </div>
+          </div>
+          <div id="lesson-slots" class="lesson-slots" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset id="settings-panel" class="settings-group">
+          <legend>Indstillinger</legend>
+          <p class="hint">Tilpas visningen mens du arbejder. Indstillinger gemmes automatisk på din enhed.</p>
+          <div class="grid three settings-grid">
+            <label>
+              Lysstyrke
+              <input id="ui-brightness" name="uiBrightness" type="range" min="70" max="130" value="100">
+              <span class="setting-value" id="ui-brightness-value">100%</span>
+            </label>
+            <label>
+              Kontrast
+              <input id="ui-contrast" name="uiContrast" type="range" min="80" max="130" value="100">
+              <span class="setting-value" id="ui-contrast-value">100%</span>
+            </label>
+            <label>
+              Tekststørrelse
+              <input id="ui-text-scale" name="uiTextScale" type="range" min="90" max="120" value="100">
+              <span class="setting-value" id="ui-text-scale-value">100%</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label>
+          Læringsmål (én pr. linje)
+          <textarea name="goals" rows="4" placeholder="Eleverne kan forklare brøker med egne ord&#10;Eleverne kan sammenligne simple brøker"></textarea>
+        </label>
+
+        <label>
+          Klassens behov
+          <textarea name="classNeeds" rows="3" placeholder="fx 5 elever har brug for ekstra læsestøtte"></textarea>
+        </label>
+
+        <div class="grid two">
+          <label>
+            Gem skabelonnavn
+            <input name="templateName" type="text" placeholder="fx 6A matematik standard">
+          </label>
+          <label>
+            Gemte skabeloner
+            <select id="template-list">
+              <option value="">Vælg skabelon</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Generer ugeplan</button>
+          <button type="button" id="jump-saved-week">Gemte ugeplaner</button>
+          <button type="button" id="save-template">Gem skabelon</button>
+          <button type="button" id="load-template">Indlæs skabelon</button>
+          <button type="button" id="download-markdown">Download .md</button>
+          <button type="button" id="print-plan">Print/PDF</button>
+        </div>
+        </form>
+      </section>
+
+      <section class="panel saved-browser-panel" id="saved-browser-panel">
+        <h2>Gemte ugeplaner</h2>
+        <p class="hint">Indlæs en gemt ugeplan uden at generere en ny først.</p>
+        <div class="saved-browser-grid">
+          <label>
+            Ugestart
+            <input id="saved-week-picker" type="date">
+          </label>
+          <label>
+            Gemte lektionssæt for uge
+            <select id="saved-week-list">
+              <option value="">Ingen gemte lektionssæt</option>
+            </select>
+          </label>
+        </div>
+        <div class="saved-browser-actions">
+          <button type="button" id="refresh-saved-week">Opdater liste</button>
+          <button type="button" id="load-saved-week-plan" class="primary">Indlæs gemt ugeplan</button>
+        </div>
+        <p id="saved-week-status" class="hint"></p>
+      </section>
+
+      <section class="panel output" id="output" aria-live="polite">
+        <h2>Din plan vises her</h2>
+        <p>Udfyld formularen og klik “Generer ugeplan”.</p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
